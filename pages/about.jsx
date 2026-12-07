@@ -17,7 +17,7 @@ const coverage = [
 export default function About() {
   const p = byId('textured-wall-wrap-exterior')
   return (
-    <Layout title="About 301 Graphics | Owner-Operated 3M Certified Installer, Kennesaw GA" description="301 Graphics is an owner-operated commercial vinyl installation company in Kennesaw, Georgia. 3M Preferred Installer and Fleet Graphics Certified, 1,000+ installs, $2M general liability, mobile across the Southeast." canonical="/about" image="/work/motorhome-graphics.jpg">
+    <Layout title="About 301 Graphics | Owner-Operated 3M Preferred Installer, Kennesaw GA" description="301 Graphics is an owner-operated commercial vinyl installation company in Kennesaw, Georgia. 3M Preferred Installer and Fleet Graphics Certified, 1,000+ installs, $1M per occurrence / $2M aggregate general liability, mobile across the Southeast." canonical="/about" image="/work/motorhome-graphics.jpg">
       <PageHero eyebrow="About" title="Owner-operated. <em>On purpose.</em>"
         lede="301 Graphics is one installer's standard, applied to every job: the coordinator's national rollout and the neighbor's Bronco get the same edges, the same schedule and the same photos."
         photo="motorhome-graphics" short />
@@ -30,7 +30,7 @@ export default function About() {
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7 body space-y-5 text-[1.05rem]">
             <p>Tony Nesser started installing vinyl five years ago and has put down more than a thousand jobs since: fleet lettering in truck yards at 5am, storefront changeovers after the mall closes, coach buses, murals on block walls, office interiors on opening week.</p>
-            <p>301 Graphics was formed in late 2025 to do that work under its own name. It is a mobile, install-only company. We do not print, we do not design, and we do not run a shop with overhead built into your price. We come to the vehicle, the store or the site, and we partner with the best print houses in the Southeast when a client wants the whole job handled.</p>
+            <p>301 Graphics was formed in late 2025 to do that work under its own name. It is a mobile company. We don't own a printer or run a shop, so there is no overhead built into your price. We come to the vehicle, the store or the site, and when a client wants the whole job handled we bring in a print partner and run design, print and install as one project.</p>
             <p>Within the first year the company earned 3M's Preferred Installer and Fleet Graphics certifications, and became the Georgia installer for print shops, sign companies and national coordinators who need the job done to spec, on the date, with proof.</p>
           </Reveal>
         </div>
@@ -41,7 +41,7 @@ export default function About() {
           { value: '1,000+', label: 'Installs completed' },
           { value: '5 yrs', label: 'Installing vinyl' },
           { value: '2', label: '3M certifications' },
-          { value: '$2M', label: 'General liability' },
+          { value: '$1M', label: 'Liability per occurrence, $2M aggregate' },
         ]} />
       </section>
 
@@ -53,7 +53,7 @@ export default function About() {
             <Reveal><img src="/brand/3m-preferred-installer.png" alt="3M Preferred Installer" className="h-16 w-auto" /><p className="mute text-xs mt-5 tracking-[0.14em] uppercase">Certified May 2026</p></Reveal>
             <Reveal delay={0.05}><img src="/brand/3m-fleet-graphics.png" alt="3M Fleet Graphics Certified" className="h-14 w-auto" /><p className="mute text-xs mt-5 tracking-[0.14em] uppercase">Certified March 2026</p></Reveal>
             <Reveal delay={0.1}><p className="display h3">Avery Dennison</p><p className="mute text-xs mt-5 tracking-[0.14em] uppercase">Trained, films & wide format</p></Reveal>
-            <Reveal delay={0.15}><p className="display h3">Licensed & insured</p><p className="mute text-xs mt-5 tracking-[0.14em] uppercase">{site.legalName} · {site.insurance}</p></Reveal>
+            <Reveal delay={0.15}><p className="display h3">Registered & insured</p><p className="mute text-xs mt-5 tracking-[0.14em] uppercase">{site.legalName} · {site.insurance}</p></Reveal>
           </div>
         </div>
       </section>

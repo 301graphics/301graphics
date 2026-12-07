@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ArrowRight, Check } from 'lucide-react'
 import Layout from '../components/Layout'
 import Reveal from '../components/Reveal'
-import { PageHero, SectionHead, Split, WorkReel, StandardsList, CTABand } from '../components/Sections'
+import { PageHero, SectionHead, Split, WorkReel, StandardsList, CTABand, HeroContact } from '../components/Sections'
 import { standards } from '../data/services'
 import { serviceSchema } from '../lib/schema'
 
@@ -12,6 +12,13 @@ const process = [
   { n: '03', t: 'Spec from unit one', b: 'On multi-vehicle work the first install becomes the placement spec. Every unit after it matches, whoever is on the crew.' },
   { n: '04', t: 'Install around your downtime', b: 'Nights, weekends and early mornings are normal for us. Trucks go back on route and stores open on time.' },
   { n: '05', t: 'Photos before you ask', b: 'Before and after on every unit or location, delivered the same day, so your client or your boss has proof without chasing it.' },
+]
+
+const wholeJob = [
+  { n: '01', t: 'Design', b: 'Your logo and ideas laid out on your actual vehicle, window or wall.' },
+  { n: '02', t: 'Proof', b: 'You approve the layout before anything is printed.' },
+  { n: '03', t: 'Print', b: 'Produced on premium cast film by our print partner.' },
+  { n: '04', t: 'Install', b: 'On site at your yard or storefront, by a 3M Preferred Installer.' },
 ]
 
 const readiness = ['W-9 and COI with your company as certificate holder, usually same day', 'CG2010 / CG2037 additional insured, primary and non-contributory endorsements available', 'Vendor packets, NDAs and MSAs signed and returned promptly', 'Written jobsite safety and installation quality policies on file', 'Registered on state and federal procurement portals for public work']
@@ -25,9 +32,37 @@ export default function Commercial() {
       image="/work/crew-cab-fleet-decals.jpg"
       jsonLd={serviceSchema('Fleet and commercial graphics installation', 'Fleet graphics, retail rollouts, storefront and wall graphics installed on site by a 3M Fleet Graphics Certified installer.')}
     >
-      <PageHero eyebrow="Fleet · Retail · Storefront · Interiors" title="Built for programs, <em>not one-offs.</em>"
-        lede="Two vans or two hundred trucks. One store or sixty. We install commercial graphics the way a coordinator needs them installed: to spec, on schedule, documented."
-        photo="crew-cab-fleet-decals" cta="Request a quote" />
+      <PageHero wide eyebrow="Fleet · Retail · Storefront · Interiors" title="Fleet & storefront graphics, <em>installed at your place.</em>"
+        lede="One work truck or two hundred. One storefront or sixty. Bring your own graphics or have us handle design and print. Either way it goes on to spec, on schedule, documented."
+        photo="crew-cab-fleet-decals" cta="Request a quote" ctaHref="/quote?type=business" secondary={<HeroContact location="commercial_hero" />} />
+
+      <section className="bg-graphite/40 hairline">
+        <div className="shell section grid lg:grid-cols-12 gap-10">
+          <Reveal className="lg:col-span-5">
+            <p className="eyebrow mb-5">The whole job</p>
+            <h2 className="display h2">Need it designed <em>and printed too?</em></h2>
+            <div className="body mt-6 space-y-4">
+              <p>We don't own a printer, on purpose. We bring in a print partner we trust and run design, proof, print and install as one project, with one contact and one invoice.</p>
+              <p>Already have the graphics from your own printer or your franchise? Send them over and we install what you supply.</p>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link href="/quote?type=business&graphics=need" className="btn btn-solid">Quote the whole job <ArrowRight size={15} /></Link>
+              <Link href="/quote?type=business&graphics=have" className="btn btn-ghost">I have the graphics</Link>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
+            <ol className="hairline">
+              {wholeJob.map(s => (
+                <li key={s.n} className="hairline-soft first:border-t-0 py-5 flex gap-5">
+                  <span className="display text-2xl text-champagne num leading-none pt-0.5">{s.n}</span>
+                  <div><p className="text-ivory">{s.t}</p><p className="body text-sm mt-1">{s.b}</p></div>
+                </li>
+              ))}
+            </ol>
+            <p className="mute text-sm mt-6">A 50% deposit starts design and production. The balance is due when the install is done.</p>
+          </Reveal>
+        </div>
+      </section>
 
       <section className="shell section">
         <Split eyebrow="Fleet programs" title="Same placement on <em>every</em> unit." photo="sponsorship-fleet-pickup" cta="Quote a fleet" ctaHref="/quote?service=fleet-graphics">
