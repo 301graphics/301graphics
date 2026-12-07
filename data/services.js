@@ -6,7 +6,7 @@ export const services = [
     short: 'Two vans or two hundred trucks. Same panel placement on every unit, documented.',
     long: 'Fleet work is a consistency problem, not a wrapping problem. We build a placement spec from the first vehicle, photograph every unit on completion, and work around your routes so trucks are back in service the same day. 3M Fleet Graphics Certified.',
     audience: ['commercial', 'trade'],
-    photo: 'crew-cab-fleet-decals',
+    photo: 'trailer-wrap-full-side',
   },
   {
     slug: 'vehicle-wraps',
