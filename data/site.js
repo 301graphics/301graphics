@@ -6,6 +6,8 @@ export const site = {
   phone: '(815) 325-5363',
   phoneHref: 'tel:+18153255363',
   smsHref: 'sms:+18153255363',
+  // Opens the visitor's text app with a starter line, ready for a photo. "?&body=" works on iPhone and Android.
+  smsPhotoHref: `sms:+18153255363?&body=${encodeURIComponent("Hi Tony, I'd like a quote from 301 Graphics. Here's a photo of what I need done:")}`,
   email: '301graphic@gmail.com',
   instagram: 'https://www.instagram.com/301graphics_/',
   instagramHandle: '@301graphics_',
@@ -14,7 +16,7 @@ export const site = {
   areaServed: 'Metro Atlanta, the Southeast, and nationwide for fleet programs',
   founded: '2025',
   installs: '1,000+',
-  insurance: '$2M general liability',
+  insurance: '$1M per occurrence / $2M aggregate general liability',
   hours: 'By appointment. Nights and weekends available for retail and fleet downtime.',
   reviewsUrl: process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_URL || 'https://www.google.com/maps?cid=13903693235106248183',
   writeReviewUrl: process.env.NEXT_PUBLIC_GOOGLE_WRITE_REVIEW_URL || '',
@@ -25,7 +27,7 @@ export const site = {
 }
 
 export const nav = [
-  { href: '/commercial', label: 'Fleet & retail' },
+  { href: '/commercial', label: 'Your business' },
   { href: '/trade', label: 'Trade partners' },
   { href: '/personal', label: 'Your ride' },
   { href: '/work', label: 'Work' },
