@@ -21,7 +21,7 @@ export default function CityPage({ city }) {
   return (
     <Layout
       title={`Vinyl Installation in ${city.name}, GA | Vehicle Wraps, Fleet & Window Graphics | 301 Graphics`}
-      description={`3M Preferred Installer serving ${city.name}, Georgia. Fleet graphics, vehicle wraps, storefront and wall graphics installed on site. Licensed, insured, owner-operated. Same-day quotes.`}
+      description={`3M Preferred Installer serving ${city.name}, Georgia. Fleet graphics, vehicle wraps, storefront and wall graphics installed on site. Insured, owner-operated. Same-day quotes.`}
       canonical={`/areas/${city.slug}`}
       jsonLd={ld}
     >
