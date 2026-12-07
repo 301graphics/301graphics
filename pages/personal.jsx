@@ -70,7 +70,7 @@ export default function Personal() {
       <section className="shell section !pt-0">
         <SectionHead eyebrow="Personal & specialty" title="Recent work." right={<Link href="/work?filter=vehicle" className="btn btn-text">More vehicles <ArrowRight size={16} /></Link>} />
         <div className="mt-12">
-          <WorkReel ids={['bronco-stripes-detail', 'motorhome-graphics', 'custom-bus-wrap', 'van-full-wrap', 'bronco-accent-stripes']} />
+          <WorkReel ids={['bronco-raptor-iridescent-letters', 'bronco-raptor-grab-bar-stripe', 'bronco-stripes-detail', 'motorhome-graphics', 'custom-bus-wrap', 'van-full-wrap', 'bronco-accent-stripes']} />
         </div>
       </section>
 

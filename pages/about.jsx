@@ -86,7 +86,7 @@ export default function About() {
 
       <section className="shell section"><Reviews /></section>
 
-      <CTABand title="Let's talk about <em>your job.</em>" photo="crew-cab-fleet-decals" />
+      <CTABand title="Let's talk about <em>your job.</em>" photo="reefer-trailer-side-wrap" />
     </Layout>
   )
 }

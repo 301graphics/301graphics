@@ -29,12 +29,12 @@ export default function Commercial() {
       title="Fleet Graphics & Retail Graphics Installation | Atlanta & Southeast | 301 Graphics"
       description="3M Fleet Graphics Certified installer for fleet programs, retail window rollouts, storefront, wall and interior graphics across metro Atlanta and the Southeast. Scheduled around your downtime, photo-documented on every unit."
       canonical="/commercial"
-      image="/work/crew-cab-fleet-decals.jpg"
+      image="/work/reefer-trailer-side-wrap.jpg"
       jsonLd={serviceSchema('Fleet and commercial graphics installation', 'Fleet graphics, retail rollouts, storefront and wall graphics installed on site by a 3M Fleet Graphics Certified installer.')}
     >
       <PageHero wide eyebrow="Fleet · Retail · Storefront · Interiors" title="Fleet & storefront graphics, <em>installed at your place.</em>"
         lede="One work truck or two hundred. One storefront or sixty. Bring your own graphics or have us handle design and print. Either way it goes on to spec, on schedule, documented."
-        photo="crew-cab-fleet-decals" cta="Request a quote" ctaHref="/quote?type=business" secondary={<HeroContact location="commercial_hero" />} />
+        photo="reefer-trailer-side-wrap" cta="Request a quote" ctaHref="/quote?type=business" secondary={<HeroContact location="commercial_hero" />} />
 
       <section className="bg-graphite/40 hairline">
         <div className="shell section grid lg:grid-cols-12 gap-10">
@@ -117,7 +117,7 @@ export default function Commercial() {
       <section className="shell section">
         <SectionHead eyebrow="Commercial work" title="From the field." right={<Link href="/work" className="btn btn-text">All work <ArrowRight size={16} /></Link>} />
         <div className="mt-12">
-          <WorkReel ids={['coach-bus-full-wrap', 'box-truck-full-wrap', 'shuttle-bus-partial-wrap', 'event-window-graphics', 'warehouse-building-lettering', 'promaster-fleet-wrap', 'retail-display-graphics', 'amphitheater-wall-graphics']} />
+          <WorkReel ids={['trailer-wrap-full-side', 'coach-bus-full-wrap', 'box-truck-full-wrap', 'shuttle-bus-partial-wrap', 'event-window-graphics', 'warehouse-building-lettering', 'promaster-fleet-wrap', 'retail-display-graphics', 'amphitheater-wall-graphics']} />
         </div>
       </section>
 
@@ -126,7 +126,7 @@ export default function Commercial() {
         <div className="mt-8"><StandardsList items={standards} /></div>
       </section>
 
-      <CTABand title="Send the fleet list <em>or the store list.</em>" lede="Unit count, locations, artwork status and your window. A firm number comes back, usually the same day." photo="crew-cab-fleet-decals" />
+      <CTABand title="Send the fleet list <em>or the store list.</em>" lede="Unit count, locations, artwork status and your window. A firm number comes back, usually the same day." photo="reefer-trailer-side-wrap" />
     </Layout>
   )
 }

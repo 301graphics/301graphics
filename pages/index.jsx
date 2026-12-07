@@ -53,7 +53,7 @@ export default function Home() {
         <SectionHead eyebrow="Who we work for" title="Three ways in. <em>One standard.</em>"
           lede="Businesses that need trucks, windows or walls done. Print shops and coordinators who need an installer they can count on. And people who want their own vehicle done right." />
         <div className="grid lg:grid-cols-3 gap-4 lg:gap-5 mt-14">
-          <Reveal><Door href="/commercial" eyebrow="For your business" title="Fleet, storefront & wall graphics" body="Bring your own graphics, or let us handle design and print through our print partner. One contact, installed at your yard or storefront." photo="crew-cab-fleet-decals" cta="Graphics for your business" /></Reveal>
+          <Reveal><Door href="/commercial" eyebrow="For your business" title="Fleet, storefront & wall graphics" body="Bring your own graphics, or let us handle design and print through our print partner. One contact, installed at your yard or storefront." photo="reefer-trailer-side-wrap" cta="Graphics for your business" /></Reveal>
           <Reveal delay={0.08}><Door href="/trade" eyebrow="For print shops & coordinators" title="You print it. We install it." body="Send the proof and the address. We install under your name, send the photos, and your client stays your client." photo="coach-bus-full-wrap" cta="Trade installs" /></Reveal>
           <Reveal delay={0.16}><Door href="/personal" eyebrow="For your ride" title="Color change, stripes & accents" body="Satin, matte and gloss color changes, stripes and chrome delete. Most accent work happens right in your driveway." photo="matte-color-change-truck" cta="Wraps for your vehicle" /></Reveal>
         </div>
@@ -90,7 +90,7 @@ export default function Home() {
       <section className="shell section">
         <SectionHead eyebrow="Selected work" title="Recent installs." right={<Link href="/work" className="btn btn-text">See all work <ArrowRight size={16} /></Link>} />
         <div className="mt-12">
-          <WorkReel ids={['sponsorship-fleet-pickup', 'coach-bus-full-wrap', 'exterior-mural-panels', 'motorhome-graphics', 'storefront-window-perf', 'curved-wall-wrap-corporate', 'shuttle-bus-partial-wrap', 'bronco-accent-stripes']} />
+          <WorkReel ids={['reefer-trailer-side-wrap', 'bronco-raptor-iridescent-letters', 'sponsorship-fleet-pickup', 'coach-bus-full-wrap', 'exterior-mural-panels', 'motorhome-graphics', 'storefront-window-perf', 'curved-wall-wrap-corporate', 'shuttle-bus-partial-wrap', 'bronco-accent-stripes']} />
         </div>
       </section>
 
@@ -121,7 +121,7 @@ export default function Home() {
 
       {/* Instagram */}
       <section className="shell section">
-        <InstagramStrip ids={['service-truck-partial-wrap', 'fleet-pickup-partial-wrap', 'warehouse-building-lettering', 'office-art-panels']} />
+        <InstagramStrip ids={['bronco-raptor-grille-letters', 'trailer-wrap-side-detail', 'warehouse-building-lettering', 'office-art-panels']} />
       </section>
 
       {/* FAQ */}
