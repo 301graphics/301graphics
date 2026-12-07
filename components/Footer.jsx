@@ -48,8 +48,8 @@ export default function Footer() {
         </div>
 
         <div className="hairline-soft mt-16 pt-6 flex flex-col md:flex-row gap-3 md:items-center md:justify-between text-[0.7rem] tracking-wide text-ash">
-          <p>© {new Date().getFullYear()} {site.legalName}. Licensed in Georgia. {site.insurance}.</p>
-          <p>Install-only company. Printed graphics shown were produced by our print partners and clients; we installed them.</p>
+          <p>© {new Date().getFullYear()} {site.legalName}. Registered in Georgia. {site.insurance}.</p>
+          <p>Printed graphics shown were produced by our print partners and clients; we installed them.</p>
         </div>
       </div>
     </footer>

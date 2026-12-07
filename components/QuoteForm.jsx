@@ -1,14 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/router'
-import { Upload, X, ArrowRight, Check, Phone, Mail } from 'lucide-react'
+import { Upload, X, ArrowRight, Check, Phone, Mail, Camera } from 'lucide-react'
 import { site } from '../data/site'
 import { services } from '../data/services'
 import { track } from '../lib/analytics'
 
 const TYPES = [
-  { key: 'business', label: 'Fleet / retail / business' },
+  { key: 'business', label: 'My business' },
   { key: 'trade', label: 'Print shop / coordinator' },
   { key: 'personal', label: 'My own vehicle' },
+]
+// Asked of businesses only: tells us in the first message whether this is an install or the whole job.
+const GRAPHICS = [
+  { key: 'have', label: 'Yes, I have them' },
+  { key: 'need', label: 'No, I need design and print' },
+  { key: 'unsure', label: 'Not sure yet' },
 ]
 const TIMELINES = ['As soon as possible', 'Within 2 weeks', 'Within a month', 'Flexible / planning ahead']
 const MAX_FILES = 6
@@ -40,7 +46,7 @@ const toBase64 = file => new Promise((res, rej) => { const r = new FileReader();
 export default function QuoteForm() {
   const router = useRouter()
   const [type, setType] = useState('business')
-  const [form, setForm] = useState({ service: '', name: '', company: '', email: '', phone: '', subject: '', units: '', timeline: TIMELINES[0], details: '', referral: '', website: '' })
+  const [form, setForm] = useState({ service: '', graphics: '', name: '', company: '', email: '', phone: '', subject: '', units: '', timeline: TIMELINES[0], details: '', referral: '', website: '' })
   const [files, setFiles] = useState([])
   const [status, setStatus] = useState('idle') // idle | sending | sent | error | fallback
   const [dropped, setDropped] = useState(0) // photos that could not be delivered with the request
@@ -54,11 +60,13 @@ export default function QuoteForm() {
     if (q.type && TYPES.some(t => t.key === q.type)) setType(q.type)
     else if (q.service && services.find(s => s.slug === q.service)?.audience.includes('personal') && !services.find(s => s.slug === q.service)?.audience.includes('commercial')) setType('personal')
     if (q.service) setForm(f => ({ ...f, service: q.service }))
+    if (q.graphics && GRAPHICS.some(g => g.key === q.graphics)) setForm(f => ({ ...f, graphics: q.graphics }))
   }, [router.isReady, router.query])
 
   const set = e => setForm({ ...form, [e.target.name]: e.target.value })
   const options = serviceOptions(type)
   const serviceValid = options.some(o => o.value === form.service)
+  const graphicsLabel = type === 'business' ? (GRAPHICS.find(g => g.key === form.graphics)?.label || '') : ''
 
   const addFiles = async incoming => {
     setMsg('')
@@ -78,7 +86,7 @@ export default function QuoteForm() {
     if (status === 'sending') return
     setStatus('sending'); setMsg('')
     try {
-      const payload = { ...form, type, service: serviceValid ? options.find(o => o.value === form.service).label : form.service, files: await Promise.all(files.map(async f => ({ name: f.name, data: await toBase64(f) }))) }
+      const payload = { ...form, type, graphics: graphicsLabel, service: serviceValid ? options.find(o => o.value === form.service).label : form.service, files: await Promise.all(files.map(async f => ({ name: f.name, data: await toBase64(f) }))) }
       const res = await fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       const data = await res.json().catch(() => ({}))
       if (res.ok && data.ok) { setDropped(data.filesDropped || 0); setStatus('sent'); track('quote_submit', { type, service: payload.service, files: files.length, via: data.via }); return }
@@ -90,14 +98,20 @@ export default function QuoteForm() {
     }
   }
 
-  const mailtoBody = encodeURIComponent(`Type: ${TYPES.find(t => t.key === type)?.label}\nService: ${form.service}\nName: ${form.name}\nCompany: ${form.company}\nPhone: ${form.phone}\nVehicle / location: ${form.subject}\nUnits: ${form.units}\nTimeline: ${form.timeline}\n\n${form.details}`)
+  const mailtoBody = encodeURIComponent(`Type: ${TYPES.find(t => t.key === type)?.label}\nService: ${form.service}${graphicsLabel ? `\nPrinted graphics: ${graphicsLabel}` : ''}\nName: ${form.name}\nCompany: ${form.company}\nPhone: ${form.phone}\nVehicle / location: ${form.subject}\nUnits: ${form.units}\nTimeline: ${form.timeline}\n\n${form.details}`)
 
   if (status === 'sent') {
+    const firstName = form.name.trim().split(/\s+/)[0]
+    const nextSteps = [
+      ['We go through your photos and scope', 'If something is missing, we will ask.'],
+      ['You get one flat number', 'Travel and everything included, spelled out. No hourly surprises.'],
+      ['You pick the date', type === 'personal' ? 'Accent work at your driveway. A color change is planned with you first.' : 'Around your downtime or store hours. It holds.'],
+    ]
     return (
       <div className="border border-champagne/30 p-8 md:p-12">
         <Check className="text-champagne" size={28} />
-        <h2 className="display h2 mt-6">Got it.</h2>
-        <p className="lede mt-5">You will hear back with a number, usually today. If it is urgent, call or text.</p>
+        <h2 className="display h2 mt-6">Got it{firstName ? `, ${firstName}` : ''}.</h2>
+        <p className="lede mt-5">Your request is in. You will hear back with a number, usually today.</p>
         {dropped > 0 && (
           <div className="mt-6 border border-champagne/30 p-5">
             <p className="text-ivory">One more thing: your {dropped === 1 ? 'photo' : `${dropped} photos`} did not come through with the form. Text {dropped === 1 ? 'it' : 'them'} to {site.phone} with your name and we will match {dropped === 1 ? 'it' : 'them'} to your request.</p>
@@ -105,6 +119,22 @@ export default function QuoteForm() {
               <a href={`${site.smsHref}?&body=${encodeURIComponent(`Photos for my quote request - ${form.name}`)}`} onClick={() => track('sms_click', { location: 'quote_success' })} className="btn btn-solid !py-3 !px-5">Text the photos</a>
               <a href={`mailto:${site.email}?subject=${encodeURIComponent('Photos for my quote request - ' + form.name)}`} className="btn btn-ghost !py-3 !px-5">Email them instead</a>
             </div>
+          </div>
+        )}
+        <p className="eyebrow mt-10 mb-4">What happens next</p>
+        <ol className="hairline">
+          {nextSteps.map(([t, b], i) => (
+            <li key={t} className="hairline-soft first:border-t-0 py-4 flex gap-5">
+              <span className="display text-2xl text-champagne num leading-none pt-0.5">{i + 1}</span>
+              <div><p className="text-ivory">{t}</p><p className="body text-sm mt-1">{b}</p></div>
+            </li>
+          ))}
+        </ol>
+        {dropped === 0 && (
+          <div className="mt-8 border border-white/10 p-5">
+            <p className="text-ivory">Want a faster, firmer number?</p>
+            <p className="body text-sm mt-1">{type === 'personal' ? 'Text a photo of each side of the vehicle.' : 'Text a photo of each side of the vehicle, or the whole wall or window with something in the frame for scale.'}</p>
+            <a href={`${site.smsHref}?&body=${encodeURIComponent(`More photos for my quote request - ${form.name}`)}`} onClick={() => track('sms_click', { location: 'quote_success_more' })} className="btn btn-ghost !py-3 !px-5 mt-4"><Camera size={15} /> Text more photos</a>
           </div>
         )}
         <div className="mt-8 flex flex-wrap gap-4">
@@ -147,6 +177,16 @@ export default function QuoteForm() {
           {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
       </div>
+
+      {type === 'business' && (
+        <div className="field">
+          <label>Do you already have the printed graphics?</label>
+          <div className="segmented" role="group" aria-label="Printed graphics">
+            {GRAPHICS.map(g => <button type="button" key={g.key} id={`graphics-${g.key}`} aria-pressed={form.graphics === g.key} onClick={() => setForm(f => ({ ...f, graphics: f.graphics === g.key ? '' : g.key }))}>{g.label}</button>)}
+          </div>
+          {form.graphics === 'need' && <p className="mute text-xs mt-1">No problem. We run design, proof, print and install as one project. A logo file helps if you have one.</p>}
+        </div>
+      )}
 
       <div className="grid sm:grid-cols-2 gap-x-8 gap-y-9">
         <div className="field"><label htmlFor="q-name">Your name</label><input id="q-name" name="name" value={form.name} onChange={set} required autoComplete="name" /></div>

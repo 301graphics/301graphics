@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Phone } from 'lucide-react'
+import { ArrowRight, Phone, Camera } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { site } from '../data/site'
 import { byId } from '../data/work'
@@ -43,12 +43,13 @@ export default function Hero() {
               Vinyl, installed to <em>the standard.</em>
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 0.25 }} className="lede mt-7">
-              Fleet graphics, storefront rollouts and wraps for brands that notice the details.
-              Installed on site, on the date we gave you, with photos before you ask.
+              Fleet graphics, storefront graphics and vehicle wraps, installed at your place on the date we gave you.
+              Send a photo, get a firm number.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 0.4 }} className="mt-10 flex flex-wrap gap-4">
               <Link href="/quote" className="btn btn-solid">Request a quote <ArrowRight size={15} /></Link>
-              <a href={site.phoneHref} onClick={() => track('call_click', { location: 'hero' })} className="btn btn-ghost"><Phone size={15} /> {site.phone}</a>
+              <a href={site.smsPhotoHref} onClick={() => track('sms_click', { location: 'hero' })} className="btn btn-ghost lg:hidden"><Camera size={15} /> Text a photo</a>
+              <a href={site.phoneHref} onClick={() => track('call_click', { location: 'hero' })} className="btn btn-ghost hidden lg:inline-flex"><Phone size={15} /> {site.phone}</a>
             </motion.div>
           </div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.6 }} className="lg:col-span-4 flex lg:justify-end items-center gap-7">

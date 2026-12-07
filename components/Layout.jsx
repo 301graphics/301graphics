@@ -1,9 +1,10 @@
 import Head from 'next/head'
 import Nav from './Nav'
 import Footer from './Footer'
+import StickyBar from './StickyBar'
 import { site } from '../data/site'
 
-const DEFAULT_TITLE = '301 Graphics | 3M Certified Vinyl Installation, Kennesaw & Atlanta, GA'
+const DEFAULT_TITLE = '301 Graphics | 3M Preferred Installer, Kennesaw & Atlanta, GA'
 const DEFAULT_DESC = 'Commercial vinyl installation company based in Kennesaw, GA. 3M Preferred Installer and Fleet Graphics Certified. Fleet graphics, vehicle wraps, storefront and wall graphics, installed on site across metro Atlanta and the Southeast.'
 
 export default function Layout({ title, description, image = '/og.jpg', canonical, jsonLd, children, noindex = false }) {
@@ -36,6 +37,7 @@ export default function Layout({ title, description, image = '/og.jpg', canonica
       <Nav />
       <main id="main">{children}</main>
       <Footer />
+      <StickyBar />
     </>
   )
 }
