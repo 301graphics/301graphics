@@ -19,7 +19,7 @@ export default async function handler(req, res) {
   const typeLabel = TYPE_LABEL[b.type] || 'QUOTE'
   const subject = `[${typeLabel}] ${b.service || 'Quote request'} — ${b.name}${b.company ? ` (${b.company})` : ''}`
   const rows = [
-    ['Type', typeLabel], ['Service', b.service], ['Name', b.name], ['Company', b.company], ['Email', b.email], ['Phone', b.phone],
+    ['Type', typeLabel], ['Service', b.service], ['Printed graphics', b.graphics], ['Name', b.name], ['Company', b.company], ['Email', b.email], ['Phone', b.phone],
     ['Vehicle / location', b.subject], ['Units / quantity', b.units], ['Timeline', b.timeline], ['Referred by', b.referral],
   ].filter(([, v]) => v)
 
@@ -62,6 +62,7 @@ export default async function handler(req, res) {
         name: b.name,
         type: typeLabel,
         service: b.service || '',
+        printed_graphics: b.graphics || '',
         company: b.company || '',
         phone: b.phone || '',
         vehicle_or_location: b.subject || '',

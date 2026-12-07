@@ -1,6 +1,13 @@
 // Portfolio catalog. Photos live in /public/work. No client names by design.
 // category: fleet | vehicle | personal | windows | walls | interiors | floors | specialty
 export const work = [
+  { id: 'reefer-trailer-side-wrap', src: '/work/reefer-trailer-side-wrap.jpg', small: '/work/reefer-trailer-side-wrap-s.jpg', w: 1500, h: 1125, category: 'fleet', caption: 'Side wrap, refrigerated trailer', tag: 'Fleet program' },
+  { id: 'bronco-raptor-iridescent-letters', src: '/work/bronco-raptor-iridescent-letters.jpg', small: '/work/bronco-raptor-iridescent-letters-s.jpg', w: 1080, h: 1080, category: 'personal', caption: 'Iridescent grille lettering, Bronco Raptor', tag: 'Accents' },
+  { id: 'trailer-wrap-full-side', src: '/work/trailer-wrap-full-side.jpg', small: '/work/trailer-wrap-full-side-s.jpg', w: 1500, h: 1125, category: 'fleet', caption: 'Trailer wrap, full side', tag: 'Fleet program' },
+  { id: 'trailer-rear-door-graphics', src: '/work/trailer-rear-door-graphics.jpg', small: '/work/trailer-rear-door-graphics-s.jpg', w: 1125, h: 1500, category: 'fleet', caption: 'Rear door graphics, refrigerated trailer', tag: 'Fleet' },
+  { id: 'trailer-wrap-side-detail', src: '/work/trailer-wrap-side-detail.jpg', small: '/work/trailer-wrap-side-detail-s.jpg', w: 1500, h: 1125, category: 'fleet', caption: 'Trailer wrap, side detail', tag: 'Fleet' },
+  { id: 'bronco-raptor-grab-bar-stripe', src: '/work/bronco-raptor-grab-bar-stripe.jpg', small: '/work/bronco-raptor-grab-bar-stripe-s.jpg', w: 1080, h: 1080, category: 'personal', caption: 'Grab handle accent stripe, Bronco Raptor', tag: 'Accents' },
+  { id: 'bronco-raptor-grille-letters', src: '/work/bronco-raptor-grille-letters.jpg', small: '/work/bronco-raptor-grille-letters-s.jpg', w: 1080, h: 1080, category: 'personal', caption: 'Color-shift lettering, straight on', tag: 'Accents' },
   { id: 'sponsorship-fleet-pickup', src: '/work/sponsorship-fleet-pickup.jpg', small: '/work/sponsorship-fleet-pickup-s.jpg', w: 5712, h: 4284, category: 'fleet', caption: 'Sponsored fleet pickup, cut vinyl and printed panels', tag: 'Fleet program' },
   { id: 'coach-bus-full-wrap', src: '/work/coach-bus-full-wrap.jpg', small: '/work/coach-bus-full-wrap-s.jpg', w: 1400, h: 1050, category: 'fleet', caption: 'Full wrap, 45-foot coach', tag: 'Transit' },
   { id: 'matte-color-change-truck', src: '/work/matte-color-change-truck.jpg', small: '/work/matte-color-change-truck-s.jpg', w: 1600, h: 2133, category: 'personal', caption: 'Matte color change, crew-cab pickup', tag: 'Color change' },
@@ -49,7 +56,6 @@ export const work = [
   { id: 'box-truck-fleet-graphics', src: '/work/box-truck-fleet-graphics.jpg', small: '/work/box-truck-fleet-graphics-s.jpg', w: 1800, h: 1350, category: 'fleet', caption: 'Box truck fleet graphics', tag: 'Fleet' },
   { id: 'cargo-van-decals', src: '/work/cargo-van-decals.jpg', small: '/work/cargo-van-decals-s.jpg', w: 1800, h: 1350, category: 'fleet', caption: 'Cut-vinyl decals, cargo van', tag: 'Fleet' },
   { id: 'garage-wayfinding-graphics', src: '/work/garage-wayfinding-graphics.jpg', small: '/work/garage-wayfinding-graphics-s.jpg', w: 1350, h: 1800, category: 'walls', caption: 'Wayfinding graphics, parking deck', tag: 'Architectural' },
-  { id: 'trailer-lettering', src: '/work/trailer-lettering.jpg', small: '/work/trailer-lettering-s.jpg', w: 1350, h: 1800, category: 'fleet', caption: 'Trailer lettering, 53-foot dry van', tag: 'Fleet' },
   { id: 'exterior-mural-wrap', src: '/work/exterior-mural-wrap.jpg', small: '/work/exterior-mural-wrap-s.jpg', w: 1350, h: 1800, category: 'walls', caption: 'Exterior mural wrap, restaurant', tag: 'Architectural' },
   { id: 'decorative-window-film-interior', src: '/work/decorative-window-film-interior.jpg', small: '/work/decorative-window-film-interior-s.jpg', w: 1350, h: 1800, category: 'windows', caption: 'Decorative window film, restaurant interior', tag: 'Windows' },
   { id: 'storefront-graphics-exterior', src: '/work/storefront-graphics-exterior.jpg', small: '/work/storefront-graphics-exterior-s.jpg', w: 1350, h: 1800, category: 'windows', caption: 'Storefront window graphics, exterior', tag: 'Windows' },

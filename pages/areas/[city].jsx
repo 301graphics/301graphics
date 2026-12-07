@@ -14,20 +14,20 @@ export async function getStaticProps({ params }) {
   return { props: { city: cities.find(c => c.slug === params.city) } }
 }
 
-const heroByCity = { kennesaw: 'crew-cab-fleet-decals', marietta: 'sponsorship-fleet-pickup', smyrna: 'storefront-window-perf', acworth: 'service-truck-partial-wrap', alpharetta: 'event-window-graphics', atlanta: 'coach-bus-full-wrap', 'cobb-county': 'box-truck-full-wrap' }
+const heroByCity = { kennesaw: 'reefer-trailer-side-wrap', marietta: 'sponsorship-fleet-pickup', smyrna: 'storefront-window-perf', acworth: 'service-truck-partial-wrap', alpharetta: 'event-window-graphics', atlanta: 'coach-bus-full-wrap', 'cobb-county': 'box-truck-full-wrap' }
 
 export default function CityPage({ city }) {
   const ld = { ...localBusiness, areaServed: [{ '@type': 'City', name: city.name }] }
   return (
     <Layout
       title={`Vinyl Installation in ${city.name}, GA | Vehicle Wraps, Fleet & Window Graphics | 301 Graphics`}
-      description={`3M Preferred Installer serving ${city.name}, Georgia. Fleet graphics, vehicle wraps, storefront and wall graphics installed on site. Licensed, insured, owner-operated. Same-day quotes.`}
+      description={`3M Preferred Installer serving ${city.name}, Georgia. Fleet graphics, vehicle wraps, storefront and wall graphics installed on site. Insured, owner-operated. Same-day quotes.`}
       canonical={`/areas/${city.slug}`}
       jsonLd={ld}
     >
       <PageHero eyebrow={`Serving ${city.name}, Georgia`} title={`Vinyl installation in <em>${city.name}.</em>`}
         lede={`${city.blurb} 3M Preferred Installer and Fleet Graphics Certified, based in ${site.city}. We come to you.`}
-        photo={heroByCity[city.slug] || 'crew-cab-fleet-decals'} cta="Request a quote" short />
+        photo={heroByCity[city.slug] || 'reefer-trailer-side-wrap'} cta="Request a quote" short />
 
       <section className="shell section">
         <SectionHead eyebrow={`What we install in ${city.name}`} title="Every surface, <em>every scale.</em>" />

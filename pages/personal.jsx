@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import Layout from '../components/Layout'
 import Reveal from '../components/Reveal'
-import { PageHero, SectionHead, Split, WorkReel, FAQ, CTABand } from '../components/Sections'
+import { PageHero, SectionHead, Split, WorkReel, FAQ, CTABand, HeroContact } from '../components/Sections'
 import { serviceSchema } from '../lib/schema'
 
 const finishes = [
@@ -20,7 +20,7 @@ const finishes = [
 
 const faqs = [
   { q: 'How much does a color change cost?', a: 'It depends on the vehicle, the finish and how much of it you want covered. Send a few photos and the color you are after and you will get a firm number, not a range. Deposits are 50% to hold the date, balance at pickup.' },
-  { q: 'Where does the work happen?', a: 'Stripes, accents, chrome delete and small graphics can be done at your home or office. Full color changes are done indoors in a clean, enclosed bay we arrange, so the finish is right.' },
+  { q: 'Where does the work happen?', a: 'Stripes, accents, chrome delete and small graphics can be done at your home or office. Full color changes are done indoors, in a clean shop bay we book for your vehicle, so the finish comes out right.' },
   { q: 'Will it hurt my paint?', a: 'Not on healthy factory paint. Premium cast film from 3M or Avery Dennison protects the paint underneath and removes clean. If your car has been repainted or has clear-coat damage, we will tell you before we start.' },
   { q: 'Do you do PPF and tint?', a: 'Through specialists we trust. We coordinate it so you have one point of contact, and we stand behind the work.' },
   { q: 'How long does it take?', a: 'Accents and stripes are usually a few hours. A full color change is typically several days, depending on the vehicle. You will know the schedule before you commit.' },
@@ -37,7 +37,7 @@ export default function Personal() {
     >
       <PageHero eyebrow="For your ride" title="Make it <em>yours.</em>"
         lede="A color change, a stripe package or a chrome delete, installed by the same certified hands that do fleet work for national brands. Your paint stays perfect underneath."
-        photo="matte-color-change-truck" cta="Get a quote" ctaHref="/quote?type=personal" />
+        photo="matte-color-change-truck" cta="Get a quote" ctaHref="/quote?type=personal" secondary={<HeroContact location="personal_hero" />} />
 
       <section className="shell section">
         <Split eyebrow="Color change" title="Every panel edge, <em>handled.</em>" photo="matte-color-change-truck" cta="Quote a color change" ctaHref="/quote?type=personal&service=color-change">
@@ -70,7 +70,7 @@ export default function Personal() {
       <section className="shell section !pt-0">
         <SectionHead eyebrow="Personal & specialty" title="Recent work." right={<Link href="/work?filter=vehicle" className="btn btn-text">More vehicles <ArrowRight size={16} /></Link>} />
         <div className="mt-12">
-          <WorkReel ids={['bronco-stripes-detail', 'motorhome-graphics', 'custom-bus-wrap', 'van-full-wrap', 'bronco-accent-stripes']} />
+          <WorkReel ids={['bronco-raptor-iridescent-letters', 'bronco-raptor-grab-bar-stripe', 'bronco-stripes-detail', 'motorhome-graphics', 'custom-bus-wrap', 'van-full-wrap', 'bronco-accent-stripes']} />
         </div>
       </section>
 

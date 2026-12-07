@@ -1,14 +1,27 @@
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, Star, Plus, Minus, Phone } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Star, Plus, Minus, Phone, Camera } from 'lucide-react'
 import Reveal from './Reveal'
 import { site } from '../data/site'
 import { byId } from '../data/work'
 import { reviews, rating } from '../data/reviews'
 import { track } from '../lib/analytics'
 
+/* ---------- Text-a-photo: opens the visitor's text app with a starter line. Phones get this, desktops get the number ---------- */
+export function TextPhoto({ location, className = 'btn btn-ghost', label = 'Text a photo' }) {
+  return <a href={site.smsPhotoHref} onClick={() => track('sms_click', { location })} className={className}><Camera size={15} /> {label}</a>
+}
+export function HeroContact({ location }) {
+  return (
+    <>
+      <TextPhoto location={location} className="btn btn-ghost lg:hidden" />
+      <a href={site.phoneHref} onClick={() => track('call_click', { location })} className="btn btn-ghost hidden lg:inline-flex"><Phone size={15} /> {site.phone}</a>
+    </>
+  )
+}
+
 /* ---------- Inner-page hero: one full-bleed photo, headline over it ---------- */
-export function PageHero({ eyebrow, title, lede, photo, cta, ctaHref = '/quote', secondary, align = 'left', short = false }) {
+export function PageHero({ eyebrow, title, lede, photo, cta, ctaHref = '/quote', secondary, align = 'left', short = false, wide = false }) {
   const p = byId(photo)
   return (
     <section className={`relative ${short ? 'min-h-[62vh]' : 'min-h-[78vh]'} flex items-end overflow-hidden`}>
@@ -22,7 +35,7 @@ export function PageHero({ eyebrow, title, lede, photo, cta, ctaHref = '/quote',
       <div className={`shell relative pt-40 pb-16 md:pb-24 w-full ${align === 'center' ? 'text-center' : ''}`}>
         <Reveal>
           {eyebrow && <p className="eyebrow mb-6">{eyebrow}</p>}
-          <h1 className="display h1 max-w-[12ch]" style={align === 'center' ? { marginInline: 'auto' } : {}} dangerouslySetInnerHTML={{ __html: title }} />
+          <h1 className={`display h1 ${wide ? 'max-w-[15ch]' : 'max-w-[12ch]'}`} style={align === 'center' ? { marginInline: 'auto' } : {}} dangerouslySetInnerHTML={{ __html: title }} />
           {lede && <p className={`lede mt-7 ${align === 'center' ? 'mx-auto' : ''}`}>{lede}</p>}
           {(cta || secondary) && (
             <div className={`mt-10 flex flex-wrap gap-4 ${align === 'center' ? 'justify-center' : ''}`}>
