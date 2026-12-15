@@ -22,7 +22,7 @@ export default function Trade() {
       title="Trade Install Partner for Print Shops & Coordinators | Georgia | 301 Graphics"
       description="Install partner for print shops, sign companies, agencies and national coordinators across Georgia and the Southeast. 3M Preferred Installer, $1M / $2M GL, fast vendor onboarding, photo documentation on every job."
       canonical="/trade"
-      image="/work/shuttle-bus-wrap.jpg"
+      image="/_next/image?url=%2Fphotos%2Fshuttle-bus-wrap.jpg&w=1200&q=75"
       jsonLd={serviceSchema('Subcontract vinyl installation for the trade', 'Install subcontractor for print shops, sign companies, agencies and national coordinators.')}
     >
       <PageHero eyebrow="For print shops, sign companies, agencies & coordinators" title="Your installer <em>in Georgia.</em>"

@@ -108,7 +108,7 @@ export default function Commercial() {
       <section id="spaces" className="shell section scroll-mt-24">
         <Split flip eyebrow="Retail rollouts" title="The store opens with the <em>new campaign up.</em>" photo="storefront-window-perf" cta="Quote a rollout" ctaHref="/quote?type=business&service=storefront-windows">
           <p>Seasonal window changeovers, perforated film, frosted privacy film, event takeovers and grand-opening packages. Installed after close or before open, with the old graphics removed and the glass cleaned as part of the job.</p>
-          <p>Multi-location? We coordinate installers we have personally vetted and hold every site to the same spec and the same photo documentation.</p>
+          <p>Multi-location? One project lead runs the whole list, and every site is held to the same spec and the same photo documentation.</p>
         </Split>
       </section>
 
