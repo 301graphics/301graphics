@@ -27,7 +27,10 @@ Add these, then redeploy (Deployments → ⋯ → Redeploy). Everything works wi
 | `NEXT_PUBLIC_GOOGLE_WRITE_REVIEW_URL` | your GBP "write a review" link | "Leave a review" button next to the reviews |
 | `NEXT_PUBLIC_INSTAGRAM_FEED_ID` | Behold feed ID | Live @301graphics_ feed instead of the built-in gallery |
 
-Without `RESEND_API_KEY` the form delivers through Formspree (form ID `xgodaplq`, set in `data/site.js`). Photos can't ride along on the free Formspree plan, so the thank-you screen asks the customer to text them to you.
+Without `RESEND_API_KEY` the form delivers through Formspree (form ID `xgodaplq`, set in `data/site.js`). The free Formspree plan carries text only, so photos travel as links:
+
+- **Photos as links (v12):** connect a Vercel Blob store to the project (Vercel → Storage → Blob → connect to Production and Preview). Vercel adds the store's variables on its own. Each uploaded photo or PDF is saved there and its link is listed in the quote email. Links are unlisted but open to anyone who has them.
+- **No Blob store connected:** the request still arrives, and the thank-you screen asks the customer to text the photos to you.
 
 ## 3. One-time account setups
 
