@@ -19,12 +19,12 @@ function Lightbox({ items, index, onClose, onStep }) {
     <div className="fixed inset-0 z-[60] bg-carbon/95 backdrop-blur-sm flex flex-col" role="dialog" aria-modal="true" aria-label={w.caption}>
       <div className="flex items-center justify-between px-5 md:px-8 h-16 shrink-0">
         <p className="eyebrow !text-ash num">{index + 1} / {items.length}</p>
-        <button onClick={onClose} className="p-2 text-ivory hover:text-champagne" aria-label="Close"><X size={24} /></button>
+        <button onClick={onClose} className="p-2 text-ivory hover:text-signal" aria-label="Close"><X size={24} /></button>
       </div>
       <div className="flex-1 min-h-0 relative flex items-center justify-center px-4 md:px-16">
-        <button onClick={() => onStep(-1)} className="absolute left-2 md:left-6 p-3 text-ivory/70 hover:text-champagne" aria-label="Previous"><ChevronLeft size={30} /></button>
+        <button onClick={() => onStep(-1)} className="absolute left-2 md:left-6 p-3 text-ivory/70 hover:text-signal" aria-label="Previous"><ChevronLeft size={30} /></button>
         <img src={w.src} alt={w.caption} className="max-h-full max-w-full object-contain" />
-        <button onClick={() => onStep(1)} className="absolute right-2 md:right-6 p-3 text-ivory/70 hover:text-champagne" aria-label="Next"><ChevronRight size={30} /></button>
+        <button onClick={() => onStep(1)} className="absolute right-2 md:right-6 p-3 text-ivory/70 hover:text-signal" aria-label="Next"><ChevronRight size={30} /></button>
       </div>
       <div className="px-5 md:px-8 py-5 flex items-baseline justify-between gap-6 shrink-0">
         <p className="text-sm text-ivory/85">{w.caption}</p>
@@ -83,7 +83,7 @@ export default function Work() {
                 <img src={w.small} srcSet={`${w.small} 800w, ${w.src} 1500w`} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" alt={w.caption} loading={i < 6 ? 'eager' : 'lazy'} />
               </div>
               <div className="flex items-baseline justify-between gap-4 mt-3 mb-2">
-                <p className="text-sm text-ivory/80 group-hover:text-champagne-light transition-colors">{w.caption}</p>
+                <p className="text-sm text-ivory/80 group-hover:text-signal-light transition-colors">{w.caption}</p>
                 <span className="eyebrow !text-ash !tracking-[0.16em] shrink-0">{w.tag}</span>
               </div>
             </button>

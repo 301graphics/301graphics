@@ -14,20 +14,20 @@ const partners = [
 
 const sendUs = ['Print-ready panel breakdown or a proof with dimensions', 'Vehicle year, make and model, or site photos and measurements', 'Material spec (we install 3M, Avery Dennison, Arlon, Orafol and most cast and calendared films)', 'Site contact, access notes and the install window', 'Where the graphics are shipping, or when we can pick them up']
 
-const groundRules = ['We sign your NDA and non-solicit before the first job.', 'No cold-calling your accounts and no going around you. Ever.', "We don't own a printer. When a job of our own needs print, we buy it from a print partner.", 'No surprise line items. Travel and surveys are quoted up front.']
+const groundRules = ['We sign your NDA and non-solicit before the first job.', 'No cold-calling your accounts and no going around you. Ever.', "We don't run a print shop. When a job of our own needs print, it goes to a production partner, never around you.", 'No surprise line items. Travel and surveys are quoted up front.']
 
 export default function Trade() {
   return (
     <Layout
       title="Trade Install Partner for Print Shops & Coordinators | Georgia | 301 Graphics"
-      description="Install-only partner for print shops, sign companies, agencies and national coordinators across Georgia and the Southeast. 3M Preferred Installer, $1M / $2M GL, fast vendor onboarding, photo documentation on every job."
+      description="Install partner for print shops, sign companies, agencies and national coordinators across Georgia and the Southeast. 3M Preferred Installer, $1M / $2M GL, fast vendor onboarding, photo documentation on every job."
       canonical="/trade"
-      image="/work/coach-bus-full-wrap.jpg"
-      jsonLd={serviceSchema('Subcontract vinyl installation for the trade', 'Install-only subcontractor for print shops, sign companies, agencies and national coordinators.')}
+      image="/work/shuttle-bus-wrap.jpg"
+      jsonLd={serviceSchema('Subcontract vinyl installation for the trade', 'Install subcontractor for print shops, sign companies, agencies and national coordinators.')}
     >
       <PageHero eyebrow="For print shops, sign companies, agencies & coordinators" title="Your installer <em>in Georgia.</em>"
         lede="You print it, sell it and own the relationship. We put it on the vehicle, the glass or the wall exactly the way your proof says, and send you the photos."
-        photo="coach-bus-full-wrap" cta="Start a job" secondary={<Link href="/quote?type=trade&service=trade-guide" className="btn btn-ghost">Request the trade pricing guide</Link>} />
+        photo="shuttle-bus-wrap" cta="Start a job" secondary={<Link href="/quote?type=trade&service=trade-guide" className="btn btn-ghost">Request the trade pricing guide</Link>} />
 
       <section className="shell section">
         <SectionHead eyebrow="Who we partner with" title="Built to sit <em>behind</em> your brand." />
@@ -42,9 +42,9 @@ export default function Trade() {
       </section>
 
       <section className="shell section !pt-0">
-        <Split flip eyebrow="Credentials that matter to your client" title="Certified on the film <em>you sell.</em>" photo="curved-wall-wrap-corporate" aspect="aspect-[4/3]">
-          <p>3M Preferred Installer and 3M Fleet Graphics Certified, listed on 3M's installer locator. Avery Dennison trained. Over a thousand installs across fleet, retail, architectural and interior work.</p>
-          <p>Registered Georgia LLC with $1M per occurrence / $2M aggregate general liability. Additional insured and primary/non-contributory endorsements on request, jobsite safety and quality policies in writing.</p>
+        <Split flip eyebrow="Credentials that matter to your client" title="Tested on the film <em>you sell.</em>" photo="trailer-wrap-side-detail" aspect="aspect-[4/3]">
+          <p>3M Preferred Installer and 3M Fleet Graphics Preferred Installer, listed on 3M's installer locator. Fleet, retail, architectural and interior work, installed to your proof.</p>
+          <p>Registered Georgia LLC with $1M per occurrence / $2M aggregate general liability. Your company goes on the certificate as holder and additional insured, usually the same day.</p>
         </Split>
       </section>
 
@@ -54,7 +54,7 @@ export default function Trade() {
             <p className="eyebrow mb-5">What to send</p>
             <h2 className="display h2">Everything we need to <em>quote in a day.</em></h2>
             <ul className="mt-8 hairline">
-              {sendUs.map(s => <li key={s} className="hairline-soft first:border-t-0 py-4 flex gap-4 text-ivory/85 text-[0.95rem]"><Check size={17} className="text-champagne shrink-0 mt-0.5" /><span>{s}</span></li>)}
+              {sendUs.map(s => <li key={s} className="hairline-soft first:border-t-0 py-4 flex gap-4 text-ivory/85 text-[0.95rem]"><Check size={17} className="text-signal shrink-0 mt-0.5" /><span>{s}</span></li>)}
             </ul>
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
@@ -71,7 +71,7 @@ export default function Trade() {
       <section className="shell section">
         <SectionHead eyebrow="Trade work" title="Installed for our partners." right={<Link href="/work" className="btn btn-text">All work <ArrowRight size={16} /></Link>} />
         <div className="mt-12">
-          <WorkReel ids={['curved-wall-wrap-corporate', 'event-window-graphics', 'locker-bank-wrap', 'box-truck-side-graphics', 'shuttle-bus-rear-graphics', 'decorative-window-film-interior', 'garage-wayfinding-graphics', 'entrance-architectural-graphics']} />
+          <WorkReel ids={['shuttle-bus-partial-wrap', 'trailer-wrap-full-side', 'warehouse-wall-mural', 'shuttle-bus-rear-graphics', 'reefer-trailer-side-wrap', 'office-art-panels', 'textured-wall-wrap-exterior', 'trailer-rear-door-graphics']} />
         </div>
       </section>
 
