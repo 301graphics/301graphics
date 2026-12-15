@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ArrowRight, Phone, Camera } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { site } from '../data/site'
-import { byId } from '../data/work'
+import { byId, srcSetOf } from '../data/work'
 import { track } from '../lib/analytics'
 
 // One photo, one promise, one action. A fleet buyer should know in three seconds that they are in the right place.
@@ -12,7 +12,7 @@ export default function Hero() {
   return (
     <section className="relative min-h-[80vh] md:min-h-[86vh] flex items-end overflow-hidden">
       <div className="absolute inset-0">
-        <img src={p.src} alt="" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-center" />
+        <img src={p.src} srcSet={srcSetOf(p)} sizes="100vw" alt="" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-center" />
         <div className="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/55 to-carbon/25" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,10,10,0.94)_0%,rgba(10,10,10,0.62)_36%,rgba(10,10,10,0)_70%)]" />
       </div>

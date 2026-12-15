@@ -1,4 +1,4 @@
-# 301graphics.com v10 — Deploy & Setup Guide
+# 301graphics.com: Deploy & Setup Guide
 
 Same stack you already run: Next.js 14 on Vercel, code in GitHub. Six pages plus seven city pages, a working quote form with photo upload, reviews, Instagram, scheduling and analytics hooks. Everything in this zip replaces the old repo contents.
 
@@ -44,7 +44,7 @@ Without `RESEND_API_KEY` the form delivers through Formspree (form ID `xgodaplq`
 2. Copy the event link into `NEXT_PUBLIC_CALENDLY_URL`.
 
 **Google Analytics 4 (free)**
-1. analytics.google.com → Create property "301graphics.com" → Web data stream → copy the Measurement ID (`G-…`) into `NEXT_PUBLIC_GA_ID`.
+1. Already on since v13: the property "301graphics.com" exists and its Measurement ID is the default in `data/site.js`. Set `NEXT_PUBLIC_GA_ID` in Vercel only to point the site at a different property.
 2. Vercel Analytics is already wired in code: Vercel dashboard → your project → Analytics → Enable.
 
 **Google reviews**
@@ -61,19 +61,19 @@ Without `RESEND_API_KEY` the form delivers through Formspree (form ID `xgodaplq`
 | Phone, email, hours, Instagram, city list | `data/site.js` |
 | Service names and descriptions, "how we work" points, FAQ | `data/services.js` |
 | Reviews | `data/reviews.js` |
-| Portfolio photos and captions | `data/work.js` + drop photos into `public/work/` (two sizes: `name.jpg` at 1500px and `name-s.jpg` at 800px) |
-| Hero slides | `components/Hero.jsx`, `SLIDES` list at the top |
+| Portfolio photos and captions | `data/work.js` + drop the camera original into `public/photos/` as `name.jpg` (one file, under 10 MB, location data removed first). The site sizes it on request. Put its real pixel width and height in the `w` and `h` fields |
+| Home hero photo, headline and buttons | `components/Hero.jsx` |
 
 ## 5. What's in the build
 
 | Page | Path | Audience |
 |---|---|---|
-| Home | `/` | Everyone. Two doors: business vs. personal |
+| Home | `/` | Fleet managers, facilities and the trade. Three doors: fleets, spaces, trade |
 | Fleet & retail | `/commercial` | Fleet managers, retailers, facilities |
 | Trade partners | `/trade` | Print shops, sign companies, agencies, coordinators |
-| Your ride | `/personal` | Local color change / accents / PPF customers |
-| Work | `/work` | Filterable gallery of 52 installs, lightbox, no client names |
-| About | `/about` | Owner story, certifications, coverage |
+| Personal vehicles | `/personal` | Stripes, lettering and accents. Linked from the footer only |
+| Work | `/work` | Filterable gallery of 50 installs, lightbox, no client names |
+| Company | `/about` | Mission, company story, credentials, coverage |
 | Quote | `/quote` | Form with photo upload, routing by client type, Calendly, next steps |
 | City pages | `/areas/kennesaw` … | Local SEO for 7 metro cities |
 

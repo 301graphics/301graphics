@@ -4,7 +4,7 @@ import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 import Layout from '../components/Layout'
 import Reveal from '../components/Reveal'
 import { CTABand } from '../components/Sections'
-import { work, categories } from '../data/work'
+import { work, categories, photo, srcSetOf } from '../data/work'
 
 function Lightbox({ items, index, onClose, onStep }) {
   useEffect(() => {
@@ -61,7 +61,7 @@ export default function Work() {
   const step = useCallback(d => setOpen(i => (i + d + items.length) % items.length), [items.length])
 
   return (
-    <Layout title="Work | Fleet, Vehicle, Storefront & Wall Graphics Installed by 301 Graphics" description="Selected installs by 301 Graphics: fleet graphics, vehicle wraps, storefront and window graphics, wall murals and interior graphics across Atlanta and the Southeast." canonical="/work" image="/work/coach-bus-full-wrap.jpg">
+    <Layout title="Work | Fleet, Vehicle, Storefront & Wall Graphics Installed by 301 Graphics" description="Selected installs by 301 Graphics: fleet graphics, vehicle wraps, storefront and window graphics, wall murals and interior graphics across Atlanta and the Southeast." canonical="/work" image={photo('coach-bus-full-wrap', 1200)}>
       <section className="shell pt-40 pb-12">
         <Reveal>
           <p className="eyebrow mb-6">Work</p>
@@ -80,7 +80,7 @@ export default function Work() {
           {items.map((w, i) => (
             <button key={w.id} onClick={() => setOpen(i)} className="group block w-full text-left break-inside-avoid" aria-label={`Open ${w.caption}`}>
               <div className="photo" style={{ aspectRatio: `${w.w} / ${w.h}` }}>
-                <img src={w.small} srcSet={`${w.small} 800w, ${w.src} 1500w`} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" alt={w.caption} loading={i < 6 ? 'eager' : 'lazy'} />
+                <img src={w.small} srcSet={srcSetOf(w)} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" alt={w.caption} loading={i < 6 ? 'eager' : 'lazy'} />
               </div>
               <div className="flex items-baseline justify-between gap-4 mt-3 mb-2">
                 <p className="text-sm text-ivory/80 group-hover:text-signal-light transition-colors">{w.caption}</p>

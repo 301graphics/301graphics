@@ -5,7 +5,7 @@ import Hero from '../components/Hero'
 import Reveal from '../components/Reveal'
 import { SectionHead, TrustStrip, Ticker, WorkReel, Stats, StandardsList, ProcessBand, CaseStudy, ServiceIndex, Reviews, FAQ, CTABand } from '../components/Sections'
 import { services, standards, faqs } from '../data/services'
-import { byId } from '../data/work'
+import { byId, srcSetOf } from '../data/work'
 import { localBusiness, faqSchema } from '../lib/schema'
 
 const ticker = ['Fleet graphics', 'Vehicle wraps', 'Trailers & box trucks', 'Storefront & windows', 'Walls & interiors', 'Removal & re-brand', 'Trade install partner']
@@ -26,7 +26,7 @@ function Door({ href, eyebrow, title, body, photo, cta }) {
   return (
     <Link href={href} className="group flex flex-col h-full bg-graphite border border-white/10 hover:border-signal transition-colors duration-300">
       <div className="photo aspect-[16/10]">
-        <img src={p.small} srcSet={`${p.small} 800w, ${p.src} 1500w`} sizes="(min-width:1024px) 33vw, 100vw" alt={p.caption} loading="lazy" />
+        <img src={p.small} srcSet={srcSetOf(p)} sizes="(min-width:1024px) 33vw, 100vw" alt={p.caption} loading="lazy" />
       </div>
       <div className="p-7 lg:p-8 flex flex-col grow">
         <p className="eyebrow mb-4">{eyebrow}</p>

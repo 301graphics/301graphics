@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Star, Plus, Minus, Phone, Camera, BadgeCheck, Truck, ShieldCheck, Clock } from 'lucide-react'
 import Reveal from './Reveal'
 import { site } from '../data/site'
-import { byId } from '../data/work'
+import { byId, srcSetOf } from '../data/work'
 import { reviews, rating } from '../data/reviews'
 import { track } from '../lib/analytics'
 
@@ -65,7 +65,7 @@ export function PageHero({ eyebrow, title, lede, photo, cta, ctaHref = '/quote',
     <section className={`relative ${short ? 'min-h-[58vh]' : 'min-h-[74vh]'} flex items-end overflow-hidden`}>
       {p && (
         <div className="absolute inset-0 photo">
-          <img src={p.src} alt="" fetchPriority="high" className="!transition-none" />
+          <img src={p.src} srcSet={srcSetOf(p)} sizes="100vw" alt="" fetchPriority="high" className="!transition-none" />
           <div className="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/65 to-carbon/35" />
           <div className="absolute inset-0 bg-gradient-to-r from-carbon/90 via-carbon/45 to-transparent" />
         </div>
@@ -108,7 +108,7 @@ export function WorkReel({ ids, caption = true }) {
       {ids.map(id => byId(id)).filter(Boolean).map((w, i) => (
         <Link key={w.id} href={`/work?open=${w.id}`} className="group w-[78vw] sm:w-[52vw] lg:w-[36vw] max-w-[640px]">
           <div className="photo aspect-[4/3]">
-            <img src={w.small} srcSet={`${w.small} 800w, ${w.src} 1500w`} sizes="(min-width:1024px) 36vw, 78vw" alt={w.caption} loading={i < 2 ? 'eager' : 'lazy'} />
+            <img src={w.small} srcSet={srcSetOf(w)} sizes="(min-width:1024px) 36vw, 78vw" alt={w.caption} loading={i < 2 ? 'eager' : 'lazy'} />
           </div>
           {caption && (
             <div className="flex items-baseline justify-between gap-4 mt-4">
@@ -130,7 +130,7 @@ export function Split({ eyebrow, title, children, photo, flip = false, cta, ctaH
       <Reveal className={`lg:col-span-6 ${flip ? 'lg:order-2' : ''}`}>
         {p && (
           <div className={`photo ${aspect}`}>
-            <img src={p.small} srcSet={`${p.small} 800w, ${p.src} 1500w`} sizes="(min-width:1024px) 50vw, 100vw" alt={p.caption} loading="lazy" />
+            <img src={p.small} srcSet={srcSetOf(p)} sizes="(min-width:1024px) 50vw, 100vw" alt={p.caption} loading="lazy" />
           </div>
         )}
       </Reveal>
@@ -198,7 +198,7 @@ export function CaseStudy({ eyebrow = 'Program snapshot', title, body, facts, ph
   const p = byId(photo)
   return (
     <Reveal className="grid lg:grid-cols-12 border border-white/12 bg-graphite">
-      <div className="lg:col-span-7 photo min-h-[240px] lg:min-h-[470px]">{p && <img src={p.src} alt={p.caption} loading="lazy" className="absolute inset-0" />}</div>
+      <div className="lg:col-span-7 photo min-h-[240px] lg:min-h-[470px]">{p && <img src={p.src} srcSet={srcSetOf(p)} sizes="(min-width:1024px) 58vw, 100vw" alt={p.caption} loading="lazy" className="absolute inset-0" />}</div>
       <div className="lg:col-span-5 p-7 md:p-10 flex flex-col">
         <p className="eyebrow mb-5">{eyebrow}</p>
         <h3 className="display text-[clamp(1.7rem,2.7vw,2.5rem)]" dangerouslySetInnerHTML={{ __html: title }} />
