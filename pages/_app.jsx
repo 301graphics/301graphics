@@ -1,7 +1,6 @@
 import '../styles/globals.css'
 import Script from 'next/script'
-import '@fontsource-variable/bodoni-moda/opsz.css'
-import '@fontsource-variable/bodoni-moda/opsz-italic.css'
+import '@fontsource-variable/archivo/wdth.css'
 import '@fontsource-variable/instrument-sans/wght.css'
 import { Analytics } from '@vercel/analytics/react'
 import { site } from '../data/site'

@@ -8,12 +8,12 @@ import { track } from '../lib/analytics'
 const next = [
   { t: 'You send the job', b: 'Vehicle or site, coverage, location and photos. Two minutes.' },
   { t: 'You get a number', b: 'One flat quote with travel and everything included spelled out. Usually the same day.' },
-  { t: 'We pick a date', b: 'Around your downtime, store hours or driveway. It holds.' },
+  { t: 'We pick a date', b: 'Around your downtime or store hours. It holds.' },
 ]
 
 export default function Quote() {
   return (
-    <Layout title="Request a Quote | 301 Graphics" description="Request a vinyl installation quote from 301 Graphics. Fleet graphics, storefront rollouts, trade installs and personal vehicle wraps. Upload photos and get a firm number, usually the same day." canonical="/quote">
+    <Layout title="Request a Quote | 301 Graphics" description="Request a quote from 301 Graphics. Fleet graphics, vehicle wraps, storefront rollouts and trade installs. Upload photos and get a firm number, usually the same day." canonical="/quote">
       <section className="shell pt-40 pb-[var(--section)]">
         <div className="grid lg:grid-cols-12 gap-14">
           <div className="lg:col-span-7">
@@ -30,15 +30,15 @@ export default function Quote() {
               <div>
                 <p className="eyebrow mb-5">Rather talk?</p>
                 <ul className="grid gap-4">
-                  <li><a href={site.phoneHref} onClick={() => track('call_click', { location: 'quote_aside' })} className="flex items-center gap-4 text-ivory hover:text-champagne-light transition-colors"><Phone size={18} className="text-champagne" /><span className="num text-lg">{site.phone}</span></a></li>
-                  <li><a href={site.smsHref} onClick={() => track('sms_click', { location: 'quote_aside' })} className="flex items-center gap-4 text-ivory hover:text-champagne-light transition-colors"><MessageSquare size={18} className="text-champagne" /><span>Text a photo to the same number</span></a></li>
-                  <li><a href={`mailto:${site.email}`} onClick={() => track('email_click', { location: 'quote_aside' })} className="flex items-center gap-4 text-ivory hover:text-champagne-light transition-colors"><Mail size={18} className="text-champagne" /><span>{site.email}</span></a></li>
+                  <li><a href={site.phoneHref} onClick={() => track('call_click', { location: 'quote_aside' })} className="flex items-center gap-4 text-ivory hover:text-signal-light transition-colors"><Phone size={18} className="text-signal" /><span className="num text-lg">{site.phone}</span></a></li>
+                  <li><a href={site.smsHref} onClick={() => track('sms_click', { location: 'quote_aside' })} className="flex items-center gap-4 text-ivory hover:text-signal-light transition-colors"><MessageSquare size={18} className="text-signal" /><span>Text a photo to the same number</span></a></li>
+                  <li><a href={`mailto:${site.email}`} onClick={() => track('email_click', { location: 'quote_aside' })} className="flex items-center gap-4 text-ivory hover:text-signal-light transition-colors"><Mail size={18} className="text-signal" /><span>{site.email}</span></a></li>
                 </ul>
               </div>
 
               {site.calendlyUrl && (
-                <div className="border border-champagne/25 p-6">
-                  <div className="flex items-center gap-3 text-champagne"><Calendar size={18} /><p className="eyebrow">Book a call or site survey</p></div>
+                <div className="border border-signal/25 p-6">
+                  <div className="flex items-center gap-3 text-signal"><Calendar size={18} /><p className="eyebrow">Book a call or site survey</p></div>
                   <p className="body mt-3 text-sm">Grab a 15-minute slot and we will walk the job together.</p>
                   <a href={site.calendlyUrl} target="_blank" rel="noreferrer" onClick={() => track('calendly_open', { location: 'quote_aside' })} className="btn btn-ghost mt-5 w-full justify-center">Pick a time</a>
                 </div>
@@ -49,7 +49,7 @@ export default function Quote() {
                 <ol className="hairline">
                   {next.map((s, i) => (
                     <li key={s.t} className="hairline-soft first:border-t-0 py-5 flex gap-5">
-                      <span className="display text-2xl text-champagne num leading-none pt-0.5">{i + 1}</span>
+                      <span className="display text-2xl text-signal num leading-none pt-0.5">{i + 1}</span>
                       <div><p className="text-ivory">{s.t}</p><p className="body text-sm mt-1">{s.b}</p></div>
                     </li>
                   ))}

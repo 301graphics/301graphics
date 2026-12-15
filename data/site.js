@@ -1,11 +1,13 @@
 export const site = {
   name: '301 Graphics',
   legalName: '301Graphics LLC',
-  tagline: 'Vinyl installation, done to a standard.',
+  tagline: 'Fleet and commercial graphics, handled start to finish.',
   url: 'https://301graphics.com',
   phone: '(815) 325-5363',
   phoneHref: 'tel:+18153255363',
   smsHref: 'sms:+18153255363',
+  // Opens the visitor's text app with a starter line, ready for a photo. "?&body=" works on iPhone and Android.
+  smsPhotoHref: `sms:+18153255363?&body=${encodeURIComponent("Hi, I'd like a quote from 301 Graphics. Here's a photo of what I need done:")}`,
   email: '301graphic@gmail.com',
   instagram: 'https://www.instagram.com/301graphics_/',
   instagramHandle: '@301graphics_',
@@ -13,23 +15,21 @@ export const site = {
   region: 'GA',
   areaServed: 'Metro Atlanta, the Southeast, and nationwide for fleet programs',
   founded: '2025',
-  installs: '1,000+',
-  insurance: '$2M general liability',
+  insurance: '$1M per occurrence / $2M aggregate general liability',
   hours: 'By appointment. Nights and weekends available for retail and fleet downtime.',
   reviewsUrl: process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_URL || 'https://www.google.com/maps?cid=13903693235106248183',
   writeReviewUrl: process.env.NEXT_PUBLIC_GOOGLE_WRITE_REVIEW_URL || '',
   calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL || '',
   gaId: process.env.NEXT_PUBLIC_GA_ID || '',
-  // Formspree form "quote request" on Tony's account. Used when no RESEND_API_KEY is set. Free plan = no file attachments.
+  // Formspree form "quote request". Used when no RESEND_API_KEY is set. Photos ride along as links when a Vercel Blob store is connected.
   formspreeId: 'xgodaplq',
 }
 
 export const nav = [
-  { href: '/commercial', label: 'Fleet & retail' },
+  { href: '/commercial', label: 'Fleet & business' },
   { href: '/trade', label: 'Trade partners' },
-  { href: '/personal', label: 'Your ride' },
   { href: '/work', label: 'Work' },
-  { href: '/about', label: 'About' },
+  { href: '/about', label: 'Company' },
 ]
 
 export const cities = [

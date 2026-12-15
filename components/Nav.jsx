@@ -26,7 +26,7 @@ export default function Nav() {
   return (
     <>
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-lux ${open ? 'bg-carbon border-b border-white/10' : scrolled ? 'bg-carbon/85 backdrop-blur-md border-b border-white/5' : 'bg-transparent'}`}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-lux ${open ? 'bg-carbon border-b border-white/10' : scrolled ? 'bg-carbon/95 backdrop-blur-md border-b border-white/10' : 'bg-transparent'}`}
     >
       <div className="shell flex items-center justify-between h-[76px] md:h-[88px]">
         <Link href="/" aria-label="301 Graphics home" className="flex items-center">
@@ -38,7 +38,7 @@ export default function Nav() {
             const active = router.pathname === item.href || router.asPath.startsWith(item.href + '/')
             return (
               <Link key={item.href} href={item.href}
-                className={`text-[0.72rem] tracking-[0.18em] uppercase transition-colors duration-300 ${active ? 'text-champagne' : 'text-ivory/70 hover:text-ivory'}`}>
+                className={`font-display font-bold text-[0.8rem] tracking-[0.09em] uppercase transition-colors duration-200 ${active ? 'text-signal' : 'text-white/85 hover:text-signal'}`}>
                 {item.label}
               </Link>
             )
@@ -47,8 +47,8 @@ export default function Nav() {
 
         <div className="hidden lg:flex items-center gap-6">
           <a href={site.phoneHref} onClick={() => track('call_click', { location: 'nav' })}
-            className="text-[0.78rem] tracking-[0.08em] text-ivory/80 hover:text-champagne transition-colors num flex items-center gap-2">
-            <Phone size={14} className="text-champagne" /> {site.phone}
+            className="font-display font-bold text-[0.86rem] tracking-[0.04em] text-white hover:text-signal transition-colors num flex items-center gap-2">
+            <Phone size={14} className="text-signal" /> {site.phone}
           </a>
           <Link href="/quote" className="btn btn-solid !py-3 !px-5">Get a quote</Link>
         </div>
@@ -65,15 +65,15 @@ export default function Nav() {
       <div className="shell flex flex-col h-full py-8 overflow-y-auto">
         <nav className="flex flex-col" aria-label="Mobile">
           {nav.map(item => (
-            <Link key={item.href} href={item.href} className="display h3 py-4 border-b border-white/10 text-ivory hover:text-champagne-light transition-colors">
+            <Link key={item.href} href={item.href} className="display text-[1.7rem] py-4 border-b border-white/10 text-white hover:text-signal transition-colors">
               {item.label}
             </Link>
           ))}
-          <Link href="/quote" className="display h3 py-4 border-b border-white/10 text-champagne">Get a quote</Link>
+          <Link href="/quote" className="display text-[1.7rem] py-4 border-b border-white/10 text-signal">Get a quote</Link>
         </nav>
         <div className="mt-auto pt-8 flex flex-col gap-4">
           <a href={site.phoneHref} onClick={() => track('call_click', { location: 'mobile_menu' })} className="btn btn-ghost justify-center"><Phone size={16} /> {site.phone}</a>
-          <p className="mute text-xs tracking-wide">{site.city}, {site.region}. Mobile across the Southeast.</p>
+          <p className="mute text-xs tracking-wide">{site.city}, {site.region}. Serving the Southeast.</p>
         </div>
       </div>
     </div>

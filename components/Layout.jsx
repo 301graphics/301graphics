@@ -1,10 +1,11 @@
 import Head from 'next/head'
 import Nav from './Nav'
 import Footer from './Footer'
+import StickyBar from './StickyBar'
 import { site } from '../data/site'
 
-const DEFAULT_TITLE = '301 Graphics | 3M Certified Vinyl Installation, Kennesaw & Atlanta, GA'
-const DEFAULT_DESC = 'Commercial vinyl installation company based in Kennesaw, GA. 3M Preferred Installer and Fleet Graphics Certified. Fleet graphics, vehicle wraps, storefront and wall graphics, installed on site across metro Atlanta and the Southeast.'
+const DEFAULT_TITLE = '301 Graphics | Fleet & Commercial Graphics, Atlanta & the Southeast | 3M Preferred Installer'
+const DEFAULT_DESC = 'Fleet and commercial graphics company based in Kennesaw, GA. Design, print and installation for fleets, storefronts and facilities across metro Atlanta and the Southeast. 3M Preferred Installer and 3M Fleet Graphics Preferred Installer.'
 
 export default function Layout({ title, description, image = '/og.jpg', canonical, jsonLd, children, noindex = false }) {
   const t = title || DEFAULT_TITLE
@@ -28,7 +29,7 @@ export default function Layout({ title, description, image = '/og.jpg', canonica
         <meta name="twitter:title" content={t} />
         <meta name="twitter:description" content={d} />
         <meta name="twitter:image" content={img} />
-        <meta name="theme-color" content="#0B0A09" />
+        <meta name="theme-color" content="#0A0A0A" />
         <link rel="icon" href="/favicon.png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
@@ -36,6 +37,7 @@ export default function Layout({ title, description, image = '/og.jpg', canonica
       <Nav />
       <main id="main">{children}</main>
       <Footer />
+      <StickyBar />
     </>
   )
 }
