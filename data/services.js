@@ -73,6 +73,6 @@ export const faqs = [
   { q: 'How do you keep our vehicles on the road?', a: 'We install at your yard, in batches sized to your routes. Nights, weekends and early mornings are normal for us, so trucks go back into service instead of sitting at a shop.' },
   { q: 'How long does a wrap last?', a: 'Five to seven years is typical on vertical surfaces with quality film and a correct install. Horizontal surfaces and heavy sun shorten that. Fleet graphics are usually replaced when the brand changes, not when the film fails.' },
   { q: 'Where do you work?', a: 'Home base is Kennesaw, Georgia. Metro Atlanta is routine, the Southeast is regular, and fleet or multi-site programs take us nationwide. Travel is quoted up front, never added later.' },
-  { q: 'Can you handle a rollout with dozens of locations?', a: 'Yes. We coordinate installers we have vetted personally and hold every site to the same spec and the same photo documentation.' },
+  { q: 'Can you handle a multi-location rollout?', a: 'Yes. Multi-site work runs as one program: one project lead, one schedule, and the same spec and photo documentation at every site. Travel is quoted up front.' },
   { q: 'Will a wrap damage our paint?', a: 'Not when it is installed and removed properly on factory paint. Premium cast films from 3M and Avery Dennison come off clean for years. Repainted or damaged surfaces are the exception and we will tell you before we start.' },
 ]
