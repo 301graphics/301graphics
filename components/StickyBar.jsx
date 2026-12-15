@@ -16,13 +16,13 @@ export default function StickyBar() {
       <div className="lg:hidden fixed inset-x-0 bottom-0 z-30 bg-carbon/95 backdrop-blur-md border-t border-[var(--hairline)]" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
         <div className={`grid ${onQuote ? 'grid-cols-2' : 'grid-cols-3'}`}>
           <a href={site.phoneHref} onClick={() => track('call_click', { location: 'sticky_bar' })} className={`${cell} text-ivory border-r border-white/10`}>
-            <Phone size={18} className="text-champagne" /> Call
+            <Phone size={18} className="text-signal" /> Call
           </a>
           <a href={site.smsPhotoHref} onClick={() => track('sms_click', { location: 'sticky_bar' })} className={`${cell} text-ivory ${onQuote ? '' : 'border-r border-white/10'}`}>
-            <Camera size={18} className="text-champagne" /> Text a photo
+            <Camera size={18} className="text-signal" /> Text a photo
           </a>
           {!onQuote && (
-            <Link href="/quote" onClick={() => track('quote_click', { location: 'sticky_bar' })} className={`${cell} bg-champagne text-carbon`}>
+            <Link href="/quote" onClick={() => track('quote_click', { location: 'sticky_bar' })} className={`${cell} bg-signal text-carbon`}>
               <ArrowRight size={18} /> Get a quote
             </Link>
           )}

@@ -43,7 +43,8 @@ async function compressImage(file) {
 
 const toBase64 = file => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(file) })
 
-export default function QuoteForm() {
+// `compact` is the short version used on the fleet page: business only, six fields and photos.
+export default function QuoteForm({ compact = false, source = 'quote_page' }) {
   const router = useRouter()
   const [type, setType] = useState('business')
   const [form, setForm] = useState({ service: '', graphics: '', name: '', company: '', email: '', phone: '', subject: '', units: '', timeline: TIMELINES[0], details: '', referral: '', website: '' })
@@ -86,10 +87,10 @@ export default function QuoteForm() {
     if (status === 'sending') return
     setStatus('sending'); setMsg('')
     try {
-      const payload = { ...form, type, graphics: graphicsLabel, service: serviceValid ? options.find(o => o.value === form.service).label : form.service, files: await Promise.all(files.map(async f => ({ name: f.name, data: await toBase64(f) }))) }
+      const payload = { ...form, type, graphics: graphicsLabel, service: serviceValid ? options.find(o => o.value === form.service).label : (form.service || (compact ? 'Fleet / commercial quote' : '')), source, files: await Promise.all(files.map(async f => ({ name: f.name, data: await toBase64(f) }))) }
       const res = await fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       const data = await res.json().catch(() => ({}))
-      if (res.ok && data.ok) { setDropped(data.filesDropped || 0); setStatus('sent'); track('quote_submit', { type, service: payload.service, files: files.length, via: data.via }); return }
+      if (res.ok && data.ok) { setDropped(data.filesDropped || 0); setStatus('sent'); track('quote_submit', { type, service: payload.service, files: files.length, via: data.via, source }); return }
       if (res.status === 503 && data.error === 'not_configured') { setStatus('fallback'); return }
       throw new Error(data.error || 'send_failed')
     } catch (err) {
@@ -105,15 +106,15 @@ export default function QuoteForm() {
     const nextSteps = [
       ['We go through your photos and scope', 'If something is missing, we will ask.'],
       ['You get one flat number', 'Travel and everything included, spelled out. No hourly surprises.'],
-      ['You pick the date', type === 'personal' ? 'Accent work at your driveway. A color change is planned with you first.' : 'Around your downtime or store hours. It holds.'],
+      ['You pick the date', type === 'personal' ? 'At your driveway or office, on a date that works for you.' : 'Around your downtime or store hours. It holds.'],
     ]
     return (
-      <div className="border border-champagne/30 p-8 md:p-12">
-        <Check className="text-champagne" size={28} />
+      <div className="border border-signal/30 p-8 md:p-12">
+        <Check className="text-signal" size={28} />
         <h2 className="display h2 mt-6">Got it{firstName ? `, ${firstName}` : ''}.</h2>
         <p className="lede mt-5">Your request is in. You will hear back with a number, usually today.</p>
         {dropped > 0 && (
-          <div className="mt-6 border border-champagne/30 p-5">
+          <div className="mt-6 border border-signal/30 p-5">
             <p className="text-ivory">One more thing: your {dropped === 1 ? 'photo' : `${dropped} photos`} did not come through with the form. Text {dropped === 1 ? 'it' : 'them'} to {site.phone} with your name and we will match {dropped === 1 ? 'it' : 'them'} to your request.</p>
             <div className="mt-4 flex flex-wrap gap-3">
               <a href={`${site.smsHref}?&body=${encodeURIComponent(`Photos for my quote request - ${form.name}`)}`} onClick={() => track('sms_click', { location: 'quote_success' })} className="btn btn-solid !py-3 !px-5">Text the photos</a>
@@ -125,7 +126,7 @@ export default function QuoteForm() {
         <ol className="hairline">
           {nextSteps.map(([t, b], i) => (
             <li key={t} className="hairline-soft first:border-t-0 py-4 flex gap-5">
-              <span className="display text-2xl text-champagne num leading-none pt-0.5">{i + 1}</span>
+              <span className="display text-2xl text-signal num leading-none pt-0.5">{i + 1}</span>
               <div><p className="text-ivory">{t}</p><p className="body text-sm mt-1">{b}</p></div>
             </li>
           ))}
@@ -147,7 +148,7 @@ export default function QuoteForm() {
 
   if (status === 'fallback') {
     return (
-      <div className="border border-champagne/30 p-8 md:p-12">
+      <div className="border border-signal/30 p-8 md:p-12">
         <h2 className="display h2">One more step.</h2>
         <p className="lede mt-5">Our form delivery is being set up. Tap below and your request opens in your email app, ready to send.</p>
         <div className="mt-8 flex flex-wrap gap-4">
@@ -162,7 +163,8 @@ export default function QuoteForm() {
   const personal = type === 'personal'
 
   return (
-    <form onSubmit={submit} className="grid gap-9" noValidate>
+    <form onSubmit={submit} className={`grid ${compact ? 'gap-6' : 'gap-8'}`} noValidate>
+      {!compact && (<>
       <div className="field">
         <label>This is for</label>
         <div className="segmented" role="group" aria-label="Request type">
@@ -177,6 +179,7 @@ export default function QuoteForm() {
           {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
       </div>
+      </>)}
 
       {type === 'business' && (
         <div className="field">
@@ -188,12 +191,12 @@ export default function QuoteForm() {
         </div>
       )}
 
-      <div className="grid sm:grid-cols-2 gap-x-8 gap-y-9">
+      <div className={`grid sm:grid-cols-2 gap-x-6 ${compact ? 'gap-y-6' : 'gap-y-8'}`}>
         <div className="field"><label htmlFor="q-name">Your name</label><input id="q-name" name="name" value={form.name} onChange={set} required autoComplete="name" /></div>
         {!personal && <div className="field"><label htmlFor="q-company">Company</label><input id="q-company" name="company" value={form.company} onChange={set} autoComplete="organization" /></div>}
         <div className="field"><label htmlFor="q-email">Email</label><input id="q-email" type="email" name="email" value={form.email} onChange={set} required autoComplete="email" /></div>
         <div className="field"><label htmlFor="q-phone">Phone</label><input id="q-phone" type="tel" name="phone" value={form.phone} onChange={set} autoComplete="tel" /></div>
-        <div className="field"><label htmlFor="q-subject">{personal ? 'Year, make & model' : 'Location (city or address)'}</label><input id="q-subject" name="subject" value={form.subject} onChange={set} placeholder={personal ? '2024 Ford Bronco' : 'Marietta, GA'} /></div>
+        {!compact && <div className="field"><label htmlFor="q-subject">{personal ? 'Year, make & model' : 'Location (city or address)'}</label><input id="q-subject" name="subject" value={form.subject} onChange={set} placeholder={personal ? '2024 Ford Bronco' : 'Marietta, GA'} /></div>}
         <div className="field">
           {personal ? (
             <><label htmlFor="q-timeline">When</label><select id="q-timeline" name="timeline" value={form.timeline} onChange={set}>{TIMELINES.map(t => <option key={t}>{t}</option>)}</select></>
@@ -201,12 +204,12 @@ export default function QuoteForm() {
             <><label htmlFor="q-units">How many vehicles or locations</label><input id="q-units" name="units" value={form.units} onChange={set} placeholder="12 vans, 1 storefront…" /></>
           )}
         </div>
-        {!personal && <div className="field sm:col-span-2"><label htmlFor="q-timeline2">When does it need to be done</label><select id="q-timeline2" name="timeline" value={form.timeline} onChange={set}>{TIMELINES.map(t => <option key={t}>{t}</option>)}</select></div>}
+        {!personal && !compact && <div className="field sm:col-span-2"><label htmlFor="q-timeline2">When does it need to be done</label><select id="q-timeline2" name="timeline" value={form.timeline} onChange={set}>{TIMELINES.map(t => <option key={t}>{t}</option>)}</select></div>}
       </div>
 
       <div className="field">
         <label htmlFor="q-details">{personal ? 'What are you going for' : 'Scope'}</label>
-        <textarea id="q-details" name="details" value={form.details} onChange={set} required placeholder={personal ? 'Satin black color change, keep the roof gloss, chrome delete on the trim…' : 'Partial wraps on 12 Transit vans, artwork ready, install at our yard in Marietta, need it done before Oct 15…'} />
+        <textarea id="q-details" name="details" value={form.details} onChange={set} required placeholder={personal ? 'Hood stripes and tailgate lettering, matte black, chrome delete on the trim…' : 'Partial wraps on 12 Transit vans, artwork ready, install at our yard in Marietta, need it done before Oct 15…'} />
       </div>
 
       {/* Files */}
@@ -216,10 +219,10 @@ export default function QuoteForm() {
           onDragOver={e => { e.preventDefault(); setDrag(true) }} onDragLeave={() => setDrag(false)}
           onDrop={e => { e.preventDefault(); setDrag(false); addFiles(Array.from(e.dataTransfer.files)) }}
           onClick={() => fileRef.current?.click()}
-          className={`cursor-pointer border border-dashed p-7 text-center transition-colors ${drag ? 'border-champagne bg-champagne/5' : 'border-white/20 hover:border-champagne/60'}`}
+          className={`cursor-pointer border border-dashed p-7 text-center transition-colors ${drag ? 'border-signal bg-signal/5' : 'border-white/20 hover:border-signal/60'}`}
         >
-          <Upload size={20} className="mx-auto text-champagne" />
-          <p className="mt-3 text-sm text-ivory/80">Drop files here or tap to choose</p>
+          <Upload size={20} className="mx-auto text-signal" />
+          <p className="mt-3 text-sm font-medium text-white">Drop files here or tap to choose</p>
           <p className="mute text-xs mt-1">Up to {MAX_FILES} files. Photos are resized automatically.</p>
           <input ref={fileRef} id="q-files" type="file" multiple accept="image/*,.pdf,.ai,.eps,.svg" className="hidden" onChange={e => { addFiles(Array.from(e.target.files)); e.target.value = '' }} />
         </div>
@@ -228,21 +231,21 @@ export default function QuoteForm() {
             {files.map((f, i) => (
               <li key={f.name + i} className="flex items-center justify-between gap-3 border border-white/10 px-3 py-2 text-sm">
                 <span className="truncate text-ivory/85">{f.name} <span className="mute">· {(f.size / 1024).toFixed(0)}KB</span></span>
-                <button type="button" onClick={() => setFiles(files.filter((_, j) => j !== i))} aria-label={`Remove ${f.name}`} className="text-ash hover:text-champagne"><X size={15} /></button>
+                <button type="button" onClick={() => setFiles(files.filter((_, j) => j !== i))} aria-label={`Remove ${f.name}`} className="text-ash hover:text-signal"><X size={15} /></button>
               </li>
             ))}
           </ul>
         )}
       </div>
 
-      <div className="field"><label htmlFor="q-referral">How did you hear about us <span className="normal-case tracking-normal text-ash/70">(optional)</span></label><input id="q-referral" name="referral" value={form.referral} onChange={set} placeholder="Google, 3M installer locator, a print shop, Instagram…" /></div>
+      {!compact && <div className="field"><label htmlFor="q-referral">How did you hear about us <span className="normal-case tracking-normal text-ash/70">(optional)</span></label><input id="q-referral" name="referral" value={form.referral} onChange={set} placeholder="Google, 3M installer locator, a print shop, Instagram…" /></div>}
       <input type="text" name="website" value={form.website} onChange={set} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
-      {msg && <p className="text-sm text-champagne-light" role="status">{msg}</p>}
+      {msg && <p className="text-sm text-signal-light" role="status">{msg}</p>}
 
       <div className="flex flex-wrap items-center gap-6">
-        <button type="submit" className="btn btn-solid" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send request'} <ArrowRight size={15} /></button>
-        <p className="mute text-xs max-w-[28em]">No spam, no newsletter. Your details go straight to Tony's inbox.</p>
+        <button type="submit" className="btn btn-solid" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : (compact ? 'Get my quote' : 'Send request')} <ArrowRight size={16} /></button>
+        <p className="mute text-xs max-w-[28em]">No spam, no newsletter. Your request goes straight to our install team.</p>
       </div>
     </form>
   )
