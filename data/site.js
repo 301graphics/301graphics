@@ -20,7 +20,7 @@ export const site = {
   reviewsUrl: process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_URL || 'https://www.google.com/maps?cid=13903693235106248183',
   writeReviewUrl: process.env.NEXT_PUBLIC_GOOGLE_WRITE_REVIEW_URL || '',
   calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL || '',
-  gaId: process.env.NEXT_PUBLIC_GA_ID || '',
+  gaId: process.env.NEXT_PUBLIC_GA_ID || 'G-TE9LN8Q6ZP',
   // Formspree form "quote request". Used when no RESEND_API_KEY is set. Photos ride along as links when a Vercel Blob store is connected.
   formspreeId: 'xgodaplq',
 }
