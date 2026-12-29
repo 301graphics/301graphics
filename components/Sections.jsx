@@ -225,7 +225,7 @@ export function ServiceIndex({ items, ctaHref = '/quote' }) {
         const p = byId(s.photo)
         return (
           <Reveal key={s.slug} className="hairline-soft first:border-t-0">
-            <Link href={`${ctaHref}?service=${s.slug}`} className="group grid gap-6 md:grid-cols-12 items-center py-8 md:py-6">
+            <Link href={s.href || `${ctaHref}?service=${s.slug}`} className="group grid gap-6 md:grid-cols-12 items-center py-8 md:py-6">
               <div className="md:col-span-2 photo aspect-[16/9] md:aspect-[5/4] md:max-w-[220px]">
                 {p && <img src={p.small} alt={p.caption} loading="lazy" />}
               </div>

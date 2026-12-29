@@ -44,10 +44,11 @@ async function compressImage(file) {
 const toBase64 = file => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(file) })
 
 // `compact` is the short version used on the fleet page: business only, six fields and photos.
-export default function QuoteForm({ compact = false, source = 'quote_page' }) {
+// The wording props let another page (truck lettering) reuse it for a free mock-up request.
+export default function QuoteForm({ compact = false, source = 'quote_page', fallbackService = 'Fleet / commercial quote', presetGraphics = '', submitLabel, unitsLabel, unitsPlaceholder, detailsLabel, detailsPlaceholder, filesLabel, sentLede }) {
   const router = useRouter()
   const [type, setType] = useState('business')
-  const [form, setForm] = useState({ service: '', graphics: '', name: '', company: '', email: '', phone: '', subject: '', units: '', timeline: TIMELINES[0], details: '', referral: '', website: '' })
+  const [form, setForm] = useState({ service: '', graphics: presetGraphics, name: '', company: '', email: '', phone: '', subject: '', units: '', timeline: TIMELINES[0], details: '', referral: '', website: '' })
   const [files, setFiles] = useState([])
   const [status, setStatus] = useState('idle') // idle | sending | sent | error | fallback
   const [dropped, setDropped] = useState(0) // photos that could not be delivered with the request
@@ -87,7 +88,7 @@ export default function QuoteForm({ compact = false, source = 'quote_page' }) {
     if (status === 'sending') return
     setStatus('sending'); setMsg('')
     try {
-      const payload = { ...form, type, graphics: graphicsLabel, service: serviceValid ? options.find(o => o.value === form.service).label : (form.service || (compact ? 'Fleet / commercial quote' : '')), source, files: await Promise.all(files.map(async f => ({ name: f.name, data: await toBase64(f) }))) }
+      const payload = { ...form, type, graphics: graphicsLabel, service: serviceValid ? options.find(o => o.value === form.service).label : (form.service || (compact ? fallbackService : '')), source, files: await Promise.all(files.map(async f => ({ name: f.name, data: await toBase64(f) }))) }
       const res = await fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       const data = await res.json().catch(() => ({}))
       if (res.ok && data.ok) { setDropped(data.filesDropped || 0); setStatus('sent'); track('quote_submit', { type, service: payload.service, files: files.length, via: data.via, source }); return }
@@ -112,7 +113,7 @@ export default function QuoteForm({ compact = false, source = 'quote_page' }) {
       <div className="border border-signal/30 p-8 md:p-12">
         <Check className="text-signal" size={28} />
         <h2 className="display h2 mt-6">Got it{firstName ? `, ${firstName}` : ''}.</h2>
-        <p className="lede mt-5">Your request is in. You will hear back with a number, usually today.</p>
+        <p className="lede mt-5">{sentLede || 'Your request is in. You will hear back with a number, usually today.'}</p>
         {dropped > 0 && (
           <div className="mt-6 border border-signal/30 p-5">
             <p className="text-ivory">One more thing: your {dropped === 1 ? 'photo' : `${dropped} photos`} did not come through with the form. Text {dropped === 1 ? 'it' : 'them'} to {site.phone} with your name and we will match {dropped === 1 ? 'it' : 'them'} to your request.</p>
@@ -201,20 +202,20 @@ export default function QuoteForm({ compact = false, source = 'quote_page' }) {
           {personal ? (
             <><label htmlFor="q-timeline">When</label><select id="q-timeline" name="timeline" value={form.timeline} onChange={set}>{TIMELINES.map(t => <option key={t}>{t}</option>)}</select></>
           ) : (
-            <><label htmlFor="q-units">How many vehicles or locations</label><input id="q-units" name="units" value={form.units} onChange={set} placeholder="12 vans, 1 storefront…" /></>
+            <><label htmlFor="q-units">{unitsLabel || 'How many vehicles or locations'}</label><input id="q-units" name="units" value={form.units} onChange={set} placeholder={unitsPlaceholder || '12 vans, 1 storefront…'} /></>
           )}
         </div>
         {!personal && !compact && <div className="field sm:col-span-2"><label htmlFor="q-timeline2">When does it need to be done</label><select id="q-timeline2" name="timeline" value={form.timeline} onChange={set}>{TIMELINES.map(t => <option key={t}>{t}</option>)}</select></div>}
       </div>
 
       <div className="field">
-        <label htmlFor="q-details">{personal ? 'What are you going for' : 'Scope'}</label>
-        <textarea id="q-details" name="details" value={form.details} onChange={set} required placeholder={personal ? 'Hood stripes and tailgate lettering, matte black, chrome delete on the trim…' : 'Partial wraps on 12 Transit vans, artwork ready, install at our yard in Marietta, need it done before Oct 15…'} />
+        <label htmlFor="q-details">{personal ? 'What are you going for' : (detailsLabel || 'Scope')}</label>
+        <textarea id="q-details" name="details" value={form.details} onChange={set} required placeholder={personal ? 'Hood stripes and tailgate lettering, matte black, chrome delete on the trim…' : (detailsPlaceholder || 'Partial wraps on 12 Transit vans, artwork ready, install at our yard in Marietta, need it done before Oct 15…')} />
       </div>
 
       {/* Files */}
       <div className="field">
-        <label>{personal ? 'Photos of the vehicle' : 'Photos, artwork or a PDF'}</label>
+        <label>{personal ? 'Photos of the vehicle' : (filesLabel || 'Photos, artwork or a PDF')}</label>
         <div
           onDragOver={e => { e.preventDefault(); setDrag(true) }} onDragLeave={() => setDrag(false)}
           onDrop={e => { e.preventDefault(); setDrag(false); addFiles(Array.from(e.dataTransfer.files)) }}
@@ -244,7 +245,7 @@ export default function QuoteForm({ compact = false, source = 'quote_page' }) {
       {msg && <p className="text-sm text-signal-light" role="status">{msg}</p>}
 
       <div className="flex flex-wrap items-center gap-6">
-        <button type="submit" className="btn btn-solid" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : (compact ? 'Get my quote' : 'Send request')} <ArrowRight size={16} /></button>
+        <button type="submit" className="btn btn-solid" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : (submitLabel || (compact ? 'Get my quote' : 'Send request'))} <ArrowRight size={16} /></button>
         <p className="mute text-xs max-w-[28em]">No spam, no newsletter. Your request goes straight to our install team.</p>
       </div>
     </form>
