@@ -26,6 +26,7 @@ export const site = {
 }
 
 export const nav = [
+  { href: '/truck-lettering', label: 'Lettering & decals' },
   { href: '/commercial', label: 'Fleet & business' },
   { href: '/trade', label: 'Trade partners' },
   { href: '/work', label: 'Work' },
