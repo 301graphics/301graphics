@@ -13,7 +13,7 @@ const next = [
 
 export default function Quote() {
   return (
-    <Layout title="Request a Quote | 301 Graphics" description="Request a quote from 301 Graphics. Fleet graphics, vehicle wraps, storefront rollouts and trade installs. Upload photos and get a firm number, usually the same day." canonical="/quote">
+    <Layout title="Request a Quote | 301 Graphics" description="Request a quote from 301 Graphics. Truck lettering, fleet graphics, vehicle wraps, storefront rollouts and trade installs. Upload photos and get a firm number, usually the same day." canonical="/quote">
       <section className="shell pt-40 pb-[var(--section)]">
         <div className="grid lg:grid-cols-12 gap-14">
           <div className="lg:col-span-7">
