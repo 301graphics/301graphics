@@ -33,21 +33,21 @@ export default function Nav() {
           <img src="/brand/logo-dark.png" alt="301 Graphics" className="h-10 md:h-12 w-auto" width="640" height="338" />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-9" aria-label="Primary">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-9" aria-label="Primary">
           {nav.map(item => {
             const active = router.pathname === item.href || router.asPath.startsWith(item.href + '/')
             return (
               <Link key={item.href} href={item.href}
-                className={`font-display font-bold text-[0.8rem] tracking-[0.09em] uppercase transition-colors duration-200 ${active ? 'text-signal' : 'text-white/85 hover:text-signal'}`}>
+                className={`font-display font-bold text-[0.8rem] tracking-[0.09em] uppercase whitespace-nowrap transition-colors duration-200 ${active ? 'text-signal' : 'text-white/85 hover:text-signal'}`}>
                 {item.label}
               </Link>
             )
           })}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-6">
           <a href={site.phoneHref} onClick={() => track('call_click', { location: 'nav' })}
-            className="font-display font-bold text-[0.86rem] tracking-[0.04em] text-white hover:text-signal transition-colors num flex items-center gap-2">
+            className="font-display font-bold text-[0.86rem] tracking-[0.04em] text-white hover:text-signal transition-colors num hidden xl:flex items-center gap-2 whitespace-nowrap">
             <Phone size={14} className="text-signal" /> {site.phone}
           </a>
           <Link href="/quote" className="btn btn-solid !py-3 !px-5">Get a quote</Link>

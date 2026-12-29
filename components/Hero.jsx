@@ -36,7 +36,8 @@ export default function Hero() {
               <a href={site.phoneHref} onClick={() => track('call_click', { location: 'hero' })} className="btn btn-ghost hidden lg:inline-flex"><Phone size={15} /> {site.phone}</a>
             </motion.div>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.5 }} className="mt-5 text-sm text-ivory/70">
-              One flat number, usually the same day. No hourly surprises.
+              One flat number, usually the same day. No hourly surprises.{' '}
+              <Link href="/truck-lettering" onClick={() => track('lettering_click', { location: 'hero' })} className="text-signal font-semibold hover:text-white transition-colors whitespace-nowrap">Just one truck? See it on yours first, free.</Link>
             </motion.p>
           </div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.5 }} className="lg:col-span-3 hidden lg:flex lg:justify-end items-center gap-6">

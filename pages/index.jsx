@@ -8,7 +8,7 @@ import { services, standards, faqs } from '../data/services'
 import { byId, srcSetOf } from '../data/work'
 import { localBusiness, faqSchema } from '../lib/schema'
 
-const ticker = ['Fleet graphics', 'Vehicle wraps', 'Trailers & box trucks', 'Storefront & windows', 'Walls & interiors', 'Removal & re-brand', 'Trade install partner']
+const ticker = ['Truck lettering & decals', 'Fleet graphics', 'Vehicle wraps', 'Trailers & box trucks', 'Storefront & windows', 'Walls & interiors', 'Removal & re-brand', 'Trade install partner']
 
 const steps = [
   { t: 'Scope', b: 'Send the vehicle list or site addresses, your artwork or ideas, and your window. Photos help most.' },
@@ -26,11 +26,11 @@ function Door({ href, eyebrow, title, body, photo, cta }) {
   return (
     <Link href={href} className="group flex flex-col h-full bg-graphite border border-white/10 hover:border-signal transition-colors duration-300">
       <div className="photo aspect-[16/10]">
-        <img src={p.small} srcSet={srcSetOf(p)} sizes="(min-width:1024px) 33vw, 100vw" alt={p.caption} loading="lazy" />
+        <img src={p.small} srcSet={srcSetOf(p)} sizes="(min-width:1280px) 25vw, (min-width:640px) 50vw, 100vw" alt={p.caption} loading="lazy" />
       </div>
-      <div className="p-7 lg:p-8 flex flex-col grow">
+      <div className="p-7 lg:p-8 xl:p-7 flex flex-col grow">
         <p className="eyebrow mb-4">{eyebrow}</p>
-        <h3 className="display text-[clamp(1.6rem,2.1vw,2.05rem)] leading-[1] text-white">{title}</h3>
+        <h3 className="display text-[clamp(1.5rem,1.75vw,1.9rem)] leading-[1] text-white">{title}</h3>
         <p className="body mt-4">{body}</p>
         <span className="btn btn-text mt-auto pt-7">{cta} <ArrowRight size={16} /></span>
       </div>
@@ -47,12 +47,13 @@ export default function Home() {
 
       {/* Who it is for */}
       <section className="shell section">
-        <SectionHead eyebrow="Who we work for" title="Built for fleets, facilities <em>and the trade.</em>"
-          lede="Companies that need their trucks, windows or walls branded right. And the print shops and national coordinators who need an installer they can put their name behind." />
-        <div className="grid lg:grid-cols-3 gap-4 lg:gap-5 mt-12">
-          <Reveal className="h-full"><Door href="/commercial" eyebrow="Fleets & service companies" title="Fleet graphics & vehicle wraps" body="Vans, trucks, trailers and buses. One unit or two hundred, installed at your yard with the same placement on every one." photo="trailer-wrap-full-side" cta="Fleet graphics" /></Reveal>
-          <Reveal delay={0.08} className="h-full"><Door href="/commercial#spaces" eyebrow="Retail, offices & facilities" title="Storefronts, walls & interiors" body="Window campaigns, building lettering, murals and interior branding. Installed after close or before open, at one site or sixty." photo="warehouse-wall-mural" cta="Graphics for your space" /></Reveal>
-          <Reveal delay={0.16} className="h-full"><Door href="/trade" eyebrow="Print shops & coordinators" title="You print it. We install it." body="Send the proof and the address. We install under your name, send the photos, and your client stays your client." photo="shuttle-bus-partial-wrap" cta="Trade installs" /></Reveal>
+        <SectionHead eyebrow="Who we work for" title="From one truck <em>to the whole fleet.</em>"
+          lede="Local companies lettering their first truck. Fleets and facilities that need every unit and every site branded the same. And the print shops and national coordinators who need an installer they can put their name behind." />
+        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-5 mt-12">
+          <Reveal className="h-full"><Door href="/truck-lettering" eyebrow="One truck or a few" title="Truck lettering & decals" body="Name, number and logo on your work truck, van or trailer. See it mocked up on your own vehicle first, free." photo="work-truck-lettering" cta="Get a free mock-up" /></Reveal>
+          <Reveal delay={0.06} className="h-full"><Door href="/commercial" eyebrow="Fleets & service companies" title="Fleet graphics & vehicle wraps" body="Vans, trucks, trailers and buses. Ten units or two hundred, installed at your yard with the same placement on every one." photo="trailer-wrap-full-side" cta="Fleet graphics" /></Reveal>
+          <Reveal delay={0.12} className="h-full"><Door href="/commercial#spaces" eyebrow="Retail, offices & facilities" title="Storefronts, walls & interiors" body="Window campaigns, building lettering, murals and interior branding. Installed after close or before open, at one site or sixty." photo="warehouse-wall-mural" cta="Graphics for your space" /></Reveal>
+          <Reveal delay={0.18} className="h-full"><Door href="/trade" eyebrow="Print shops & coordinators" title="You print it. We install it." body="Send the proof and the address. We install under your name, send the photos, and your client stays your client." photo="shuttle-bus-partial-wrap" cta="Trade installs" /></Reveal>
         </div>
       </section>
 

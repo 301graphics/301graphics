@@ -1,6 +1,6 @@
 import { cities, site } from '../data/site'
 
-const routes = ['', '/commercial', '/trade', '/personal', '/work', '/about', '/quote', ...cities.map(c => `/areas/${c.slug}`)]
+const routes = ['', '/truck-lettering', '/commercial', '/trade', '/personal', '/work', '/about', '/quote', ...cities.map(c => `/areas/${c.slug}`)]
 
 export async function getServerSideProps({ res }) {
   const now = new Date().toISOString()

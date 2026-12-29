@@ -69,6 +69,7 @@ Without `RESEND_API_KEY` the form delivers through Formspree (form ID `xgodaplq`
 | Page | Path | Audience |
 |---|---|---|
 | Home | `/` | Fleet managers, facilities and the trade. Three doors: fleets, spaces, trade |
+| Truck lettering | `/truck-lettering` | Local companies with one truck or a few. The landing page for the local emails and the ad test: free mock-up, three coverage levels, form on the page. Starting prices show once the `from` fields in the page are filled |
 | Fleet & retail | `/commercial` | Fleet managers, retailers, facilities |
 | Trade partners | `/trade` | Print shops, sign companies, agencies, coordinators |
 | Personal vehicles | `/personal` | Stripes, lettering and accents. Linked from the footer only |
