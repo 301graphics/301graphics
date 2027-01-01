@@ -17,6 +17,17 @@ const GRAPHICS = [
   { key: 'unsure', label: 'Not sure yet' },
 ]
 const TIMELINES = ['As soon as possible', 'Within 2 weeks', 'Within a month', 'Flexible / planning ahead']
+// Only quote-source fields belong in the request. Never forward the full query.
+function campaignFields(search) {
+  const query = new URLSearchParams(search)
+  const fields = {}
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
+    const values = query.getAll(key)
+    if (values.length === 1 && values[0].trim()) fields[key] = values[0].trim()
+  }
+  return fields
+}
+
 const MAX_FILES = 6
 const MAX_TOTAL = 3.8 * 1024 * 1024 // Vercel request cap is 4.5MB; keep headroom for base64
 
@@ -43,12 +54,12 @@ async function compressImage(file) {
 
 const toBase64 = file => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(file) })
 
-// `compact` is the short version used on the fleet page: business only, six fields and photos.
+// `compact` is the short version used on the fleet page: business only, with optional timing and photos.
 // The wording props let another page (truck lettering) reuse it for a free mock-up request.
 export default function QuoteForm({ compact = false, source = 'quote_page', fallbackService = 'Fleet / commercial quote', presetGraphics = '', submitLabel, unitsLabel, unitsPlaceholder, detailsLabel, detailsPlaceholder, filesLabel, sentLede }) {
   const router = useRouter()
   const [type, setType] = useState('business')
-  const [form, setForm] = useState({ service: '', graphics: presetGraphics, name: '', company: '', email: '', phone: '', subject: '', units: '', timeline: TIMELINES[0], details: '', referral: '', website: '' })
+  const [form, setForm] = useState({ service: '', graphics: presetGraphics, name: '', company: '', email: '', phone: '', subject: '', units: '', timeline: '', details: '', referral: '', website: '' })
   const [files, setFiles] = useState([])
   const [status, setStatus] = useState('idle') // idle | sending | sent | error | fallback
   const [dropped, setDropped] = useState(0) // photos that could not be delivered with the request
@@ -88,10 +99,17 @@ export default function QuoteForm({ compact = false, source = 'quote_page', fall
     if (status === 'sending') return
     setStatus('sending'); setMsg('')
     try {
-      const payload = { ...form, type, graphics: graphicsLabel, service: serviceValid ? options.find(o => o.value === form.service).label : (form.service || (compact ? fallbackService : '')), source, files: await Promise.all(files.map(async f => ({ name: f.name, data: await toBase64(f) }))) }
+      const tags = campaignFields(window.location.search)
+      const payload = { ...form, ...tags, type, graphics: graphicsLabel, service: serviceValid ? options.find(o => o.value === form.service).label : (form.service || (compact ? fallbackService : '')), source, files: await Promise.all(files.map(async f => ({ name: f.name, data: await toBase64(f) }))) }
       const res = await fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       const data = await res.json().catch(() => ({}))
-      if (res.ok && data.ok) { setDropped(data.filesDropped || 0); setStatus('sent'); track('quote_submit', { type, service: payload.service, files: files.length, via: data.via, source }); return }
+      if (res.ok && data.ok) {
+        setDropped(data.filesDropped || 0)
+        setStatus('sent')
+        const internalTest = ['prelaunch_test', 'mobile_qa', 'prelaunch_retest'].includes(tags.utm_content) && form.details.startsWith('TEST-301-')
+        if (!internalTest) track('quote_submit', { type, service: payload.service, files: files.length, via: data.via, source })
+        return
+      }
       if (res.status === 503 && data.error === 'not_configured') { setStatus('fallback'); return }
       throw new Error(data.error || 'send_failed')
     } catch (err) {
@@ -100,7 +118,7 @@ export default function QuoteForm({ compact = false, source = 'quote_page', fall
     }
   }
 
-  const mailtoBody = encodeURIComponent(`Type: ${TYPES.find(t => t.key === type)?.label}\nService: ${form.service}${graphicsLabel ? `\nPrinted graphics: ${graphicsLabel}` : ''}\nName: ${form.name}\nCompany: ${form.company}\nPhone: ${form.phone}\nVehicle / location: ${form.subject}\nUnits: ${form.units}\nTimeline: ${form.timeline}\n\n${form.details}`)
+  const mailtoBody = encodeURIComponent(`Type: ${TYPES.find(t => t.key === type)?.label}\nService: ${form.service}${graphicsLabel ? `\nPrinted graphics: ${graphicsLabel}` : ''}\nName: ${form.name}\nCompany: ${form.company}\nPhone: ${form.phone}\nVehicle / location: ${form.subject}\nUnits: ${form.units}\nTimeline: ${form.timeline || 'Not specified'}\n\n${form.details}`)
 
   if (status === 'sent') {
     const firstName = form.name.trim().split(/\s+/)[0]
@@ -200,12 +218,12 @@ export default function QuoteForm({ compact = false, source = 'quote_page', fall
         {!compact && <div className="field"><label htmlFor="q-subject">{personal ? 'Year, make & model' : 'Location (city or address)'}</label><input id="q-subject" name="subject" value={form.subject} onChange={set} placeholder={personal ? '2024 Ford Bronco' : 'Marietta, GA'} /></div>}
         <div className="field">
           {personal ? (
-            <><label htmlFor="q-timeline">When</label><select id="q-timeline" name="timeline" value={form.timeline} onChange={set}>{TIMELINES.map(t => <option key={t}>{t}</option>)}</select></>
+            <><label htmlFor="q-timeline">When</label><select id="q-timeline" name="timeline" value={form.timeline} onChange={set}><option value="">Not specified</option>{TIMELINES.map(t => <option key={t}>{t}</option>)}</select></>
           ) : (
             <><label htmlFor="q-units">{unitsLabel || 'How many vehicles or locations'}</label><input id="q-units" name="units" value={form.units} onChange={set} placeholder={unitsPlaceholder || '12 vans, 1 storefront…'} /></>
           )}
         </div>
-        {!personal && !compact && <div className="field sm:col-span-2"><label htmlFor="q-timeline2">When does it need to be done</label><select id="q-timeline2" name="timeline" value={form.timeline} onChange={set}>{TIMELINES.map(t => <option key={t}>{t}</option>)}</select></div>}
+        {!personal && <div className={compact ? 'field' : 'field sm:col-span-2'}><label htmlFor="q-timeline2">When do you need it? (optional)</label><select id="q-timeline2" name="timeline" value={form.timeline} onChange={set}><option value="">Not specified</option>{TIMELINES.map(t => <option key={t}>{t}</option>)}</select></div>}
       </div>
 
       <div className="field">

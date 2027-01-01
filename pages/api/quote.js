@@ -17,6 +17,15 @@ export default async function handler(req, res) {
   if (b.website) return res.status(200).json({ ok: true }) // honeypot
   if (!b.name || !b.email || !b.details) return res.status(400).json({ ok: false, error: 'Name, email and details are required.' })
 
+  // Keep the page label separate from the five optional, untrusted campaign fields.
+  const campaign = {}
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
+    const value = b[key]
+    if (typeof value !== 'string' || value.length > 200 || /[\u0000-\u001f\u007f<>]/.test(value)) continue
+    if (value.trim()) campaign[key] = value.trim()
+  }
+  const timeline = typeof b.timeline === 'string' && b.timeline.trim() ? b.timeline.trim() : 'Not specified'
+
   const files = Array.isArray(b.files) ? b.files.slice(0, 6).filter(f => f && f.name && f.data) : []
   // Photos: when a Vercel Blob store is connected to the project, each file is stored and its link rides along with the request.
   // That is what lets photos arrive on the Formspree path, which carries text only.
@@ -42,7 +51,8 @@ export default async function handler(req, res) {
   const subject = `[${typeLabel}] ${b.service || 'Quote request'} — ${b.name}${b.company ? ` (${b.company})` : ''}`
   const rows = [
     ['Type', typeLabel], ['Service', b.service], ['Printed graphics', b.graphics], ['Name', b.name], ['Company', b.company], ['Email', b.email], ['Phone', b.phone],
-    ['Vehicle / location', b.subject], ['Units / quantity', b.units], ['Timeline', b.timeline], ['Referred by', b.referral], ['Sent from', b.source],
+    ['Vehicle / location', b.subject], ['Units / quantity', b.units], ['Timeline', timeline], ['Referred by', b.referral], ['Sent from', b.source],
+    ...Object.entries(campaign),
   ].filter(([, v]) => v)
 
   // ---- Path 1: Resend with attachments ----
@@ -90,11 +100,12 @@ export default async function handler(req, res) {
         phone: b.phone || '',
         vehicle_or_location: b.subject || '',
         units: b.units || '',
-        timeline: b.timeline || '',
+        timeline,
         details: b.details,
         referred_by: b.referral || '',
         photos: links.length ? links.join('\n') : (files.length ? `${files.length} photo(s) were attached on the site but could not be delivered; customer was asked to text them to ${site.phone}.` : 'none'),
         sent_from: b.source || '',
+        ...campaign,
       }
       const r = await fetch(`https://formspree.io/f/${site.formspreeId}`, {
         method: 'POST',
