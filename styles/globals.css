@@ -136,3 +136,29 @@ p.eyebrow::before { content: ''; flex: none; width: 26px; height: 4px; backgroun
   .photo img { transition: none; }
   * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
+
+/* Avoid intrinsic grid, button and form sizing from expanding the mobile ad landing page.
+   Keep desktop tracks and the horizontally scrollable work reel unchanged. */
+@media (max-width: 639px) {
+  .truck-lettering-page .grid:not(.grid-cols-2):not(.grid-cols-3) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .truck-lettering-page .grid > *,
+  .truck-lettering-page .field,
+  .truck-lettering-page .field input,
+  .truck-lettering-page .field select,
+  .truck-lettering-page .field textarea,
+  .truck-lettering-page .segmented button {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .truck-lettering-page .btn {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .truck-lettering-page .btn svg { flex-shrink: 0; }
+  .truck-lettering-page .segmented button { overflow-wrap: anywhere; }
+  .truck-lettering-page .field { overflow-wrap: anywhere; }
+}

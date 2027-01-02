@@ -81,6 +81,7 @@ export default function TruckLettering() {
       title="Truck Lettering, Decals & Wraps in Kennesaw & Metro Atlanta | Free Mock-Up | 301 Graphics"
       description="Truck lettering, decal kits and wraps for work trucks, vans, box trucks and trailers in Kennesaw and metro Atlanta. Free mock-up on a photo of your own vehicle. Designed, printed and installed at your place by a 3M Preferred Installer."
       canonical="/truck-lettering"
+      mainClassName="truck-lettering-page"
       jsonLd={[serviceSchema('Truck lettering, decals and wraps', 'Lettering, decal kits and wraps for work trucks, vans, box trucks and trailers, with a free mock-up on a photo of the vehicle. Designed, printed and installed on site by a 3M Preferred Installer.'), faqSchema(faqs)]}
     >
       {/* Hero: words on the left, the product on the right, so the lettering is never hidden behind the headline */}
