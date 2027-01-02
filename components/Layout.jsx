@@ -7,7 +7,7 @@ import { site } from '../data/site'
 const DEFAULT_TITLE = '301 Graphics | Fleet & Commercial Graphics, Atlanta & the Southeast | 3M Preferred Installer'
 const DEFAULT_DESC = 'Fleet and commercial graphics company based in Kennesaw, GA. Design, print and installation for fleets, storefronts and facilities across metro Atlanta and the Southeast. 3M Preferred Installer and 3M Fleet Graphics Preferred Installer.'
 
-export default function Layout({ title, description, image = '/og.jpg', canonical, jsonLd, children, noindex = false }) {
+export default function Layout({ title, description, image = '/og.jpg', canonical, jsonLd, children, noindex = false, mainClassName = '' }) {
   const t = title || DEFAULT_TITLE
   const d = description || DEFAULT_DESC
   const url = canonical ? `${site.url}${canonical}` : site.url
@@ -34,8 +34,9 @@ export default function Layout({ title, description, image = '/og.jpg', canonica
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
       </Head>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-signal focus:text-carbon focus:p-4 focus:font-semibold">Skip to main content</a>
       <Nav />
-      <main id="main">{children}</main>
+      <main id="main" tabIndex={-1} className={mainClassName}>{children}</main>
       <Footer />
       <StickyBar />
     </>

@@ -38,6 +38,7 @@ export const cities = [
   { slug: 'marietta', name: 'Marietta', blurb: 'Fleet yards, storefronts and office interiors across Marietta and East Cobb.' },
   { slug: 'smyrna', name: 'Smyrna', blurb: 'Vinings, Smyrna and the Cumberland corridor for retail, corporate and fleet work.' },
   { slug: 'acworth', name: 'Acworth', blurb: 'Acworth, Dallas and Cartersville, including trade work for local print shops.' },
+  { slug: 'woodstock', name: 'Woodstock', blurb: 'Vehicle lettering, fleet graphics and commercial wraps for work trucks, vans and trailers in Woodstock and nearby Cherokee County.' },
   { slug: 'alpharetta', name: 'Alpharetta', blurb: 'Avalon, North Point and the 400 corridor for retail rollouts and corporate interiors.' },
   { slug: 'atlanta', name: 'Atlanta', blurb: 'Intown Atlanta, Buckhead and Midtown for retail, hospitality and fleet programs.' },
   { slug: 'cobb-county', name: 'Cobb County', blurb: 'Everywhere in Cobb, from Mableton to Kennesaw. This is where we live and work.' },
