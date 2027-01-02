@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Check, Megaphone, Handshake, PhoneCall, Copy } from 'lucide-react'
 import Layout from '../components/Layout'
@@ -74,6 +75,35 @@ function Tier({ t }) {
   )
 }
 
+
+// Temporary branch-only DOM overflow probe: displays dimensions, no site or analytics requests.
+function LayoutDebug() {
+  const [report, setReport] = useState('')
+  useEffect(() => {
+    if (!new URLSearchParams(window.location.search).has('layoutdebug')) return
+    let timer
+    const measure = () => {
+      const doc = document.documentElement
+      const limit = doc.clientWidth
+      const rows = Array.from(document.querySelectorAll('body *')).filter(e => !e.closest('#layout-debug') && !e.closest('.reel'))
+        .map(e => {
+          const r = e.getBoundingClientRect(), css = getComputedStyle(e)
+          if (!r.width || css.visibility === 'hidden' || css.display === 'none') return null
+          const overshoot = Math.max(r.right - limit, e.scrollWidth - e.clientWidth, -r.left)
+          if (overshoot <= 8) return null
+          const ancestor = e.closest('section')
+          const clipped = (() => { for(let a=e.parentElement; a && a!==document.body; a=a.parentElement){const c=getComputedStyle(a); if(['hidden','clip','auto','scroll'].includes(c.overflowX))return a.className?.toString().slice(0,55)} return '' })()
+          return { overshoot, row: e.tagName+(e.id?'#'+e.id:'')+' '+String(e.className?.baseVal || e.className).slice(0,95)+' r='+Math.round(r.right)+' l='+Math.round(r.left)+' w='+Math.round(r.width)+' sw='+e.scrollWidth+' cw='+e.clientWidth+' section='+String(ancestor?.id||ancestor?.className||'').slice(0,30)+' clippedBy='+clipped }
+        }).filter(Boolean).sort((a,b)=>b.overshoot-a.overshoot)
+      setReport(['doc client='+limit+' scroll='+doc.scrollWidth+' body scroll='+document.body.scrollWidth+' inner='+window.innerWidth+' visual='+Math.round(window.visualViewport?.width||0)+' scale='+window.visualViewport?.scale, ...rows.slice(0,30).map(x=>x.row)].join('\n'))
+    }
+    timer = setTimeout(measure, 2800)
+    return () => clearTimeout(timer)
+  }, [])
+  if (!report) return null
+  return <pre id="layout-debug" style={{position:'fixed',inset:'88px 0 auto 0',zIndex:10000,maxHeight:'72vh',overflow:'auto',background:'white',color:'black',fontSize:11,lineHeight:1.3,padding:8,whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{report}</pre>
+}
+
 export default function TruckLettering() {
   const hero = byId('work-truck-lettering')
   return (
@@ -84,6 +114,7 @@ export default function TruckLettering() {
       mainClassName="truck-lettering-page"
       jsonLd={[serviceSchema('Truck lettering, decals and wraps', 'Lettering, decal kits and wraps for work trucks, vans, box trucks and trailers, with a free mock-up on a photo of the vehicle. Designed, printed and installed on site by a 3M Preferred Installer.'), faqSchema(faqs)]}
     >
+      <LayoutDebug />
       {/* Hero: words on the left, the product on the right, so the lettering is never hidden behind the headline */}
       <section className="relative overflow-hidden">
         <div className="shell pt-32 md:pt-40 pb-14 md:pb-20">
