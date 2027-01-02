@@ -190,7 +190,8 @@ export default function TruckLettering() {
               unitsLabel="How many vehicles" unitsPlaceholder="1 pickup, 2 vans and a trailer…"
               detailsLabel="What should be on it" detailsPlaceholder="Company name, phone and website on both doors, logo on the tailgate. White F-150, logo file attached…"
               filesLabel="A photo of the vehicle, and your logo if you have one"
-              sentLede="Your request is in. Your mock-up and a flat price are on the way." />
+              sentLede="Your request is in. We’ll review the photos and details, then follow up with your mock-up and quote."
+              sentNoFilesLede="Your request is in. Send a clear side photo of your vehicle with your name so we can prepare your free mock-up and quote." />
           </Reveal>
         </div>
       </section>

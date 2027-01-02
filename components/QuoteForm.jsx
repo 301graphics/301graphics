@@ -84,7 +84,7 @@ const toBase64 = file => new Promise((res, rej) => { const r = new FileReader();
 
 // `compact` is the short version used on the fleet page: business only, six fields and photos.
 // The wording props let another page (truck lettering) reuse it for a free mock-up request.
-export default function QuoteForm({ compact = false, source = 'quote_page', fallbackService = 'Fleet / commercial quote', presetGraphics = '', submitLabel, unitsLabel, unitsPlaceholder, detailsLabel, detailsPlaceholder, filesLabel, sentLede }) {
+export default function QuoteForm({ compact = false, source = 'quote_page', fallbackService = 'Fleet / commercial quote', presetGraphics = '', submitLabel, unitsLabel, unitsPlaceholder, detailsLabel, detailsPlaceholder, filesLabel, sentLede, sentNoFilesLede }) {
   const router = useRouter()
   const [type, setType] = useState('business')
   const [form, setForm] = useState({ service: '', graphics: presetGraphics, name: '', company: '', email: '', phone: '', subject: '', units: '', timeline: '', zip: '', details: '', referral: '', website: '' })
@@ -173,8 +173,9 @@ export default function QuoteForm({ compact = false, source = 'quote_page', fall
 
   if (status === 'sent') {
     const firstName = form.name.trim().split(/\s+/)[0]
+    const waitingForPhoto = Boolean(sentNoFilesLede && sentCount === 0)
     const nextSteps = [
-      ['We go through your photos and scope', 'If something is missing, we will ask.'],
+      [waitingForPhoto ? 'Send a clear side photo of your vehicle' : 'We go through your photos and scope', waitingForPhoto ? 'Please include your name so we can match it to this request.' : 'If something is missing, we will ask.'],
       ['You get one flat number', 'Travel and everything included, spelled out. No hourly surprises.'],
       ['You pick the date', type === 'personal' ? 'At your driveway or office, on a date that works for you.' : 'Around your downtime or store hours. It holds.'],
     ]
@@ -182,7 +183,7 @@ export default function QuoteForm({ compact = false, source = 'quote_page', fall
       <div className="border border-signal/30 p-8 md:p-12">
         <Check className="text-signal" size={28} />
         <h2 className="display h2 mt-6">Got it{firstName ? `, ${firstName}` : ''}.</h2>
-        <p className="lede mt-5">{sentLede || 'Your request is in. You will hear back with a number, usually today.'}</p>
+        <p className="lede mt-5">{(waitingForPhoto ? sentNoFilesLede : sentLede) || 'Your request is in. You will hear back with a number, usually today.'}</p>
         {sentCount > 0 && <p className="mt-5 text-sm text-signal-light" role="status">{sentCount} {sentCount===1 ? 'file was' : 'files were'} accepted with your request.</p>}
         <p className="eyebrow mt-10 mb-4">What happens next</p>
         <ol className="hairline">
@@ -195,9 +196,9 @@ export default function QuoteForm({ compact = false, source = 'quote_page', fall
         </ol>
         {(
           <div className="mt-8 border border-white/10 p-5">
-            <p className="text-ivory">Want a faster, firmer number?</p>
-            <p className="body text-sm mt-1">{type === 'personal' ? 'Text a photo of each side of the vehicle.' : 'Text a photo of each side of the vehicle, or the whole wall or window with something in the frame for scale.'}</p>
-            <a href={`${site.smsHref}?&body=${encodeURIComponent(`More photos for my quote request - ${form.name}`)}`} onClick={() => track('sms_click', { location: 'quote_success_more' })} className="btn btn-ghost !py-3 !px-5 mt-4"><Camera size={15} /> Text more photos</a>
+            <p className="text-ivory">{waitingForPhoto ? 'Send your vehicle photo' : 'Want a faster, firmer number?'}</p>
+            <p className="body text-sm mt-1">{waitingForPhoto ? 'Text a clear photo of the side of the vehicle and include your name. You can also send your logo if you have it.' : type === 'personal' ? 'Text a photo of each side of the vehicle.' : 'Text a photo of each side of the vehicle, or the whole wall or window with something in the frame for scale.'}</p>
+            <a href={`${site.smsHref}?&body=${encodeURIComponent(`${waitingForPhoto ? 'Photo for my truck mock-up request' : 'More photos for my quote request'} - ${form.name}`)}`} onClick={() => track('sms_click', { location: 'quote_success_more' })} className="btn btn-ghost !py-3 !px-5 mt-4"><Camera size={15} /> {waitingForPhoto ? 'Text vehicle photo' : 'Text more photos'}</a>
           </div>
         )}
         <div className="mt-8 flex flex-wrap gap-4">
