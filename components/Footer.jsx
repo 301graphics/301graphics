@@ -26,6 +26,7 @@ export default function Footer() {
               {nav.map(i => <li key={i.href}><Link href={i.href} className="hover:text-signal-light transition-colors">{i.label}</Link></li>)}
               <li><Link href="/quote" className="hover:text-signal-light transition-colors">Get a quote</Link></li>
               <li><Link href="/personal" className="hover:text-signal-light transition-colors">Personal vehicles</Link></li>
+              <li><Link href="/privacy" className="hover:text-signal-light transition-colors">Privacy notice</Link></li>
             </ul>
           </div>
 

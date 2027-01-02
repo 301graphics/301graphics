@@ -315,7 +315,7 @@ export default function QuoteForm({ compact = false, source = 'quote_page', fall
 
       <div className="flex flex-wrap items-center gap-6">
         <button type="submit" className="btn btn-solid" disabled={status === 'sending' || preparing || fileMessages.length>0}>{status === 'sending' ? 'Sending…' : (submitLabel || (compact ? 'Get my quote' : 'Send request'))} <ArrowRight size={16} /></button>
-        <p className="mute text-xs max-w-[28em]">No spam, no newsletter. Your request goes straight to our install team.</p>
+        <p className="mute text-xs max-w-[28em]">Your request goes straight to our install team. <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-signal-light">Privacy notice<span className="sr-only"> (opens in a new tab)</span></a>.</p>
       </div>
       </fieldset>
     </form>

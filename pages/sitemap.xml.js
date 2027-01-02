@@ -1,6 +1,6 @@
 import { cities, site } from '../data/site'
 
-const routes = ['', '/truck-lettering', '/commercial', '/trade', '/personal', '/work', '/about', '/quote', ...cities.map(c => `/areas/${c.slug}`)]
+const routes = ['', '/truck-lettering', '/commercial', '/trade', '/personal', '/work', '/about', '/quote', '/privacy', ...cities.map(c => `/areas/${c.slug}`)]
 
 export async function getServerSideProps({ res }) {
   // Omit lastmod unless sourced from the actual date of a significant page update.
