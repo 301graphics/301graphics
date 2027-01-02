@@ -22,7 +22,7 @@ export default function PrivacyNotice() {
 
           <section className="hairline mt-10 pt-8">
             <h2 className="display h3">Analytics and advertising attribution</h2>
-            <p className="body mt-4">We use Google Analytics and Vercel Analytics to understand website visits and actions, such as clicks on contact buttons and successful quote submissions.</p>
+            <p className="body mt-4">We use Google Analytics to understand website visits and actions, such as clicks on contact buttons and successful quote submissions. The website also includes a Vercel Analytics integration, which may collect website usage data if enabled.</p>
             <p className="body mt-4">Campaign tags and ad-click identifiers from a page address may be saved in your browser's session storage and included with your quote request. This helps us understand which campaigns generate inquiries.</p>
             <p className="body mt-4">Your browser settings can help control cookies and clear stored website data.</p>
           </section>
