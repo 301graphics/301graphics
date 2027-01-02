@@ -14,7 +14,7 @@ export default function StickyBar() {
   const cell = 'flex flex-col items-center justify-center gap-1.5 h-[60px] text-[0.62rem] tracking-[0.14em] uppercase font-semibold'
   return (
     <>
-      <div className="h-[60px] lg:hidden" aria-hidden="true" />
+      <div className="lg:hidden" style={{ height: 'calc(60px + env(safe-area-inset-bottom, 0px))' }} aria-hidden="true" />
       <div className="lg:hidden fixed inset-x-0 bottom-0 z-30 bg-carbon/95 backdrop-blur-md border-t border-[var(--hairline)]" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
         <div className={`grid ${onQuote ? 'grid-cols-2' : 'grid-cols-3'}`}>
           <a href={site.phoneHref} onClick={() => track('call_click', { location: 'sticky_bar' })} className={`${cell} text-ivory border-r border-white/10`}>

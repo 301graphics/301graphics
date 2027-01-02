@@ -34,8 +34,9 @@ export default function Layout({ title, description, image = '/og.jpg', canonica
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
       </Head>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-signal focus:text-carbon focus:p-4 focus:font-semibold">Skip to main content</a>
       <Nav />
-      <main id="main">{children}</main>
+      <main id="main" tabIndex={-1}>{children}</main>
       <Footer />
       <StickyBar />
     </>

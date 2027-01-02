@@ -47,7 +47,7 @@ const faqs = [
   { q: 'How does payment work?', a: 'A 50% deposit starts final artwork and production. The balance is due when the install is done.' },
   { q: 'I am adding trucks later. Will they match?', a: 'Yes. Your layout, colors and files stay on record, so truck two gets the same graphics in the same place as truck one.' },
   { q: 'How long does it last?', a: 'Five to seven years is typical on vertical surfaces with quality film and a correct install. Hoods and roofs take more sun and wear sooner.' },
-  { q: 'Will it hurt the paint?', a: 'Not on healthy factory paint. Premium cast film comes off clean for years. Repainted or damaged surfaces are the exception, and we will tell you before we start.' },
+  { q: 'Will it hurt the paint?', a: 'Quality film is designed for sound factory paint when properly installed and removed. Repainted, aged or damaged paint can be vulnerable. We assess the surface before work begins.' },
 ]
 
 function Tier({ t }) {
@@ -90,12 +90,12 @@ export default function TruckLettering() {
             <Reveal className="lg:col-span-6">
               <p className="eyebrow mb-6">Truck lettering · Decals · Wraps</p>
               <h1 className="display h1 !text-[clamp(2.45rem,5.1vw,4.8rem)] max-w-[13ch]">Your name on your truck. <em>See it first, free.</em></h1>
-              <p className="lede mt-7">Lettering, decals and wraps for work trucks, vans, box trucks and trailers. Send a photo and we mock up your design on your own vehicle. No charge, no pressure.</p>
+              <p className="lede mt-7">Lettering, decals and wraps for work trucks, vans, box trucks and trailers in Kennesaw and metro Atlanta. Send a photo of your vehicle for one free design concept, with no obligation.</p>
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <a href="#mockup" onClick={() => track('quote_click', { location: 'lettering_hero' })} className="btn btn-solid">Get my free mock-up <ArrowRight size={16} /></a>
                 <HeroContact location="lettering_hero" />
               </div>
-              <p className="mt-5 text-sm text-ivory/70">One truck or the whole fleet. One flat price before anything prints.</p>
+              <p className="mt-5 text-sm text-ivory/70">One truck or the whole fleet. Installed by a 3M Fleet Graphics Preferred Installer. One flat price before anything prints.</p>
             </Reveal>
             <Reveal delay={0.1} className="lg:col-span-6">
               <div className="photo aspect-[4/3]">

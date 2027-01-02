@@ -287,7 +287,7 @@ export default function QuoteForm({ compact = false, source = 'quote_page', fall
         >
           <button type="button" disabled={preparing || files.length>=MAX_FILES} onClick={() => fileRef.current?.click()} className="btn btn-solid mx-auto !py-3 !px-5"><Camera size={18} /> Choose photos / files</button>
           <p className="mt-3 text-sm font-medium text-white">Use your camera or photo library, or drop files here</p>
-          <p className="mute text-xs mt-1">Up to 6 files. JPG, PNG, WebP, HEIC/HEIF or PDF. Photos may be resized. Originals can be emailed separately.</p>
+          <p className="mute text-xs mt-1">Up to 6 files. JPG, PNG, WebP, HEIC/HEIF or PDF. Photos may be resized. Originals can be emailed separately. Upload only photos or artwork you are authorized to share.</p>
           <input ref={fileRef} id="q-files" type="file" multiple accept={ACCEPT} className="sr-only" tabIndex={-1} onChange={e => { addFiles(Array.from(e.target.files)); e.target.value = '' }} />
         </div>
         {preparing && <p className="text-sm text-signal-light" role="status">Preparing your photos…</p>}
